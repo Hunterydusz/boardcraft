@@ -80,6 +80,25 @@ Write-Host '=== [AG8] 签字来源防伪（已签条目必须签的是人） ===
 if ($LASTEXITCODE -ne 0) { $failed += 'kp-signoff-verify' }
 
 Write-Host ''
+Write-Host '=== [AG9] 静态检查（与公开仓 public-ci 同一口径：ruff E9+F） ===' -ForegroundColor Cyan
+# 为什么放在本地：公开仓 CI 只跑 ruff --select E9,F，本地此前不跑任何 Python lint，
+# 结果是「F401 未用导入」这类问题本地全绿、推上公开仓才红（2026-12-17 实际踩到：
+# kp_signoff.py 的 io / Optional 未使用）。口径必须一致，否则本地门禁给的是假绿。
+# 只取 E9（语法错）+F（未定义名、未用导入），不追求全量风格规则，避免噪音淹没真问题。
+$ruffOK = $true
+& python -m ruff --version *> $null
+if ($LASTEXITCODE -ne 0) {
+    Write-Host '[AG9] SKIP：本机未装 ruff（pip install ruff 后可开启；CI 仍会拦）' -ForegroundColor Yellow
+    $ruffOK = $false
+}
+if ($ruffOK) {
+    Push-Location (Split-Path $PSScriptRoot -Parent)
+    & python -m ruff check scripts skills --select E9,F
+    if ($LASTEXITCODE -ne 0) { $failed += 'ruff-E9F' }
+    Pop-Location
+}
+
+Write-Host ''
 if ($failed.Count -gt 0) {
     Write-Host ("门禁 FAIL：{0}" -f ($failed -join ', ')) -ForegroundColor Red
     exit 1
