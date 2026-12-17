@@ -1,0 +1,23 @@
+# LICENSE · repo-kp-mcp
+
+Copyright 2026 BoardCraft Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+## 说明（非许可条款）
+
+- 本文件为 Apache-2.0 的**声明与指向**，满足 "license 非空、不得为 UNKNOWN" 的加载校验。
+- 全文按 BC-ORC-003 T000B 的统一 vendor 计划补入，届时本文件替换为全文 + `NOTICE`。
+- 无第三方运行时依赖（`dependencies.packages` 为空）。`jsonschema` **未**引入：校验逻辑自带，见 `src/kp_mcp/validate.py`。

@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boardcraft.local/schema/goldenset-1.0.0.json",
+  "title": "GoldenSet（考点级评测题集）",
+  "description": "BC-KML-001 §7.1 的落地 schema。每考点一个文件，放在 data/goldenset/ 下；文件级与训练集隔离（§9.1），digest 由 eval_mcp.store 校验。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "gs_id", "kp_id", "subject", "items"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "gs_id": {
+      "type": "string",
+      "pattern": "^gs-(acc|aud|fm|eco|tax|str)-[0-9]{2}-[0-9]{2}-v[0-9]+$",
+      "description": "格式 gs-<subject>-<ch>-<seq>-v<n>；短码一旦发布不得更改（会击穿全部历史评测记录）"
+    },
+    "kp_id": {
+      "type": "string",
+      "pattern": "^kp-(acc|aud|fm|eco|tax|str)-[0-9]{2}-[0-9]{2}$"
+    },
+    "subject": { "enum": ["acc", "aud", "fm", "eco", "tax", "str"] },
+    "requires_kp_ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^kp-" },
+      "description": "该考点板书必须同时覆盖的前置考点；用于 coverage 核算"
+    },
+    "style_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "表述规范分的规则集（规则打分，非模型打分）",
+      "properties": {
+        "must_terms": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 2 },
+          "description": "板书里必须出现的术语/口径；缺一个扣分"
+        },
+        "must_not": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2 },
+          "description": "禁用表述（典型错答措辞）；出现一个扣分"
+        },
+        "units": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "允许的计量单位；板书含数字时至少要出现其中之一"
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 8,
+      "description": "规模下限：每考点 ≥8 题，其中 calculation ≥2（有公式的考点）",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item_id", "type", "stem", "answer", "rubric", "difficulty", "source", "kp_ids"],
+        "properties": {
+          "item_id": {
+            "type": "string",
+            "pattern": "^gs-(acc|aud|fm|eco|tax|str)-[0-9]{2}-[0-9]{2}-[0-9]{3}$"
+          },
+          "type": { "enum": ["single_choice", "calculation", "judgment", "short_answer"] },
+          "stem": { "type": "string", "minLength": 8 },
+          "answer": { "type": "string", "minLength": 1 },
+          "rubric": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "minLength": 2 },
+            "description": "评分点；人工复核与失败归因都用它"
+          },
+          "difficulty": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "source": {
+            "type": "string",
+            "minLength": 2,
+            "description": "教材例题 / 历年真题（记年份卷别）/ 自建；未授权题库不得标自建"
+          },
+          "kp_ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^kp-" },
+            "description": "该题考查的考点；长度 ≥2 即为跨考点题，计入 cross_kp_pass"
+          },
+          "expects": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "该题在 board.json 里应以什么形态出现；供 eval 比对，不让评测器自己算数",
+            "properties": {
+              "calc": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["formula_id", "value"],
+                "properties": {
+                  "formula_id": { "type": "string", "minLength": 2 },
+                  "value": { "type": "number" },
+                  "tolerance": { "type": "number", "minimum": 0, "default": 0 }
+                }
+              },
+              "must_terms": { "type": "array", "items": { "type": "string", "minLength": 2 } },
+              "must_not": { "type": "array", "items": { "type": "string", "minLength": 2 } }
+            }
+          }
+        }
+      }
+    },
+    "notes": { "type": "string" }
+  }
+}

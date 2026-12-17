@@ -1,0 +1,38 @@
+{
+  "_comment": "gate 用的合格板书样本（模拟 one_axis_six_col 的 board.json 输出）。数字全部带 calc 块，kp_ids 声明了本考点与前置考点。",
+  "template": "one_axis_six_col",
+  "kp_ids": ["kp-acc-19-02", "kp-acc-19-01"],
+  "trace_id": "trace-sample-19-02",
+  "blocks": [
+    {
+      "col": 1,
+      "text": "暂时性差异：资产账面价值 800,000 − 计税基础 600,000 = 200,000 元",
+      "value": 200000,
+      "calc": { "formula_id": "acc-temporary-difference", "trace_id": "trace-sample-19-02", "step_index": 1 }
+    },
+    {
+      "col": 2,
+      "text": "应纳税暂时性差异 → 递延所得税负债"
+    },
+    {
+      "col": 3,
+      "text": "递延所得税负债 = 200,000 × 25% = 50,000 元",
+      "value": 50000,
+      "calc": { "formula_id": "acc-deferred-tax", "trace_id": "trace-sample-19-02", "step_index": 2 }
+    },
+    {
+      "col": 4,
+      "text": "可抵扣暂时性差异 400,000 元 → 递延所得税资产"
+    },
+    {
+      "col": 5,
+      "text": "递延所得税资产 = 400,000 × 25% = 100,000 元；以很可能取得足够应纳税所得额为限",
+      "value": 100000,
+      "calc": { "formula_id": "acc-deferred-tax", "trace_id": "trace-sample-19-02", "step_index": 3 }
+    },
+    {
+      "col": 6,
+      "text": "计量口径：按预期收回资产或清偿负债期间的适用税率；与直接计入所有者权益的交易相关的递延所得税计入所有者权益"
+    }
+  ]
+}

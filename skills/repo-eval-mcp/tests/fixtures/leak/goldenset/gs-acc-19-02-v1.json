@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0.0",
+  "gs_id": "gs-acc-19-02-v1",
+  "kp_id": "kp-acc-19-02",
+  "subject": "acc",
+  "items": [
+    {
+      "item_id": "gs-acc-19-02-001",
+      "type": "calculation",
+      "stem": "fixture 第 1 题：题干占位，长度满足校验下限。",
+      "answer": "参考答案",
+      "rubric": [
+        "评分点一"
+      ],
+      "difficulty": 2,
+      "source": "自建",
+      "kp_ids": [
+        "kp-acc-19-02"
+      ],
+      "expects": {
+        "calc": {
+          "formula_id": "acc-deferred-tax",
+          "value": 50000
+        }
+      }
+    },
+    {
+      "item_id": "gs-acc-19-02-002",
+      "type": "calculation",
+      "stem": "fixture 第 2 题：题干占位，长度满足校验下限。",
+      "answer": "参考答案",
+      "rubric": [
+        "评分点一"
+      ],
+      "difficulty": 2,
+      "source": "自建",
+      "kp_ids": [
+        "kp-acc-19-02"
+      ],
+      "expects": {
+        "calc": {
+          "formula_id": "acc-deferred-tax",
+          "value": 100000
+        }
+      }
+    },
+    {
+      "item_id": "gs-acc-19-02-003",
+      "type": "single_choice",
+      "stem": "fixture 第 3 题：题干占位，长度满足校验下限。",
+      "answer": "参考答案",
+      "rubric": [
+        "评分点一"
+      ],
+      "difficulty": 2,
+      "source": "自建",
+      "kp_ids": [
+        "kp-acc-19-02"
+      ]
+    },
+    {
+      "item_id": "gs-acc-19-02-004",
+      "type": "single_choice",
+      "stem": "fixture 第 4 题：题干占位，长度满足校验下限。",
+      "answer": "参考答案",
+      "rubric": [
+        "评分点一"
+      ],
+      "difficulty": 2,
+      "source": "自建",
+      "kp_ids": [
+        "kp-acc-19-02"
+      ]
+    },
+    {
+      "item_id": "gs-acc-19-02-005",
+      "type": "single_choice",
+      "stem": "fixture 第 5 题：题干占位，长度满足校验下限。",
+      "answer": "参考答案",
+      "rubric": [
+        "评分点一"
+      ],
+      "difficulty": 2,
+      "source": "自建",
+      "kp_ids": [
+        "kp-acc-19-02"
+      ]
+    },
+    {
+      "item_id": "gs-acc-19-02-006",
+      "type": "single_choice",
+      "stem": "fixture 第 6 题：题干占位，长度满足校验下限。",
+      "answer": "参考答案",
+      "rubric": [
+        "评分点一"
+      ],
+      "difficulty": 2,
+      "source": "自建",
+      "kp_ids": [
+        "kp-acc-19-02"
+      ]
+    },
+    {
+      "item_id": "gs-acc-19-02-007",
+      "type": "single_choice",
+      "stem": "fixture 第 7 题：题干占位，长度满足校验下限。",
+      "answer": "参考答案",
+      "rubric": [
+        "评分点一"
+      ],
+      "difficulty": 2,
+      "source": "自建",
+      "kp_ids": [
+        "kp-acc-19-02"
+      ]
+    },
+    {
+      "item_id": "gs-acc-19-02-008",
+      "type": "single_choice",
+      "stem": "fixture 第 8 题：题干占位，长度满足校验下限。",
+      "answer": "参考答案",
+      "rubric": [
+        "评分点一"
+      ],
+      "difficulty": 2,
+      "source": "自建",
+      "kp_ids": [
+        "kp-acc-19-02"
+      ]
+    }
+  ]
+}
