@@ -3,7 +3,7 @@
 # AG2 资产分层与重叠（BC-DEC-ORC-005）
 # AG3 公开边界（BC-DEC-ORC-008 / .publicignore）
 # AG4 agents 门禁自测
-# AG5 各已交付技能包 gate（T208 lint / T801 kp）
+# AG5 各已交付技能包 gate（T208 lint / T801 kp / T803 eval）
 # 用法：pwsh -File scripts\gate.ps1 [-SkipSkillGates]
 param([switch]$SkipSkillGates)
 
