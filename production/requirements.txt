@@ -18,3 +18,8 @@ pypdf>=4.0
 # 可选：Manim 视频渲染（manim_render.py 生成骨架；出片前安装，另需系统 ffmpeg）
 # 本机已验证 manim 0.22.1 + manimpango + pycairo；
 # manim>=0.22
+
+# 配音（tts_voice.py）：边缘 TTS，免费、无需 key，但需联网到微软语音服务。
+# 装不上或断网时 `kp_board_demo.py --video --no-tts` 仍能出默片。
+# 本机已验证 edge-tts 7.4.2 + zh-CN-XiaoxiaoNeural；
+edge-tts>=7.0

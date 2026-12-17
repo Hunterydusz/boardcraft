@@ -11,6 +11,7 @@
 """
 
 import sys
+import re
 import unittest
 from pathlib import Path
 
@@ -103,6 +104,55 @@ class TestDemoBoard(unittest.TestCase):
         self.assertIn(meta["source_card_ids"][0], self.known_cards)
         for sid in meta["source_ids"]:
             self.assertIn(sid, self.known_sources)
+
+
+@requires_private_data
+class TestNarration(unittest.TestCase):
+    """讲稿护栏：音轨接上后，最容易悄悄退化的就是"讲稿没了、回来念板书"。"""
+
+    KP = "kp-acc-19-02"
+
+    @classmethod
+    def setUpClass(cls):
+        try:
+            cls.data_root = demo.resolve_data_root()
+            cls.kp = demo.load_kp(cls.data_root, cls.KP)
+            cls.registry = demo.load_registry(cls.data_root)
+            manifest = common.load_json(common.CARD_MANIFEST)
+            cls.card = demo._pick_card(manifest["cards"], None, cls.kp["title"])
+            formulas = demo.formulas_for(cls.registry, cls.KP)
+            cls.board, _ = demo.build_board(cls.kp, cls.card, formulas, cls.data_root)
+        except demo.DemoError as exc:
+            raise unittest.SkipTest(f"数据不足，跳过讲稿校验：{exc}") from exc
+
+    def test_每页都有讲稿(self):
+        for slide in self.board["slides"]:
+            notes = (slide.get("speaker_notes") or "").strip()
+            self.assertTrue(notes, f"{slide['slide_id']} 没有 speaker_notes")
+            self.assertGreaterEqual(len(notes), 30, f"{slide['slide_id']} 讲稿过短")
+            self.assertLessEqual(len(notes), 220, f"{slide['slide_id']} 讲稿过长，单页会拖太久")
+
+    def test_讲稿不会被tts当成元提示丢弃(self):
+        """tts_script 会把「先讲 / 再讲 / 讲解顺序」这类词判为编排提示整段丢掉。
+
+        直接调它的编排函数，断言播出去的正是我们写的讲稿——不是要点兜底，
+        也不是空串（空串就是 2026-12-17 那次末页静默的原因）。
+        """
+        import tts_script
+
+        for slide in self.board["slides"]:
+            narration, _ = tts_script._compose_narration(slide)
+            notes = slide["speaker_notes"].strip()
+            self.assertTrue(narration, f"{slide['slide_id']} 口播为空")
+            self.assertTrue(narration.startswith(notes[:12]),
+                            f"{slide['slide_id']} 口播不是所写讲稿，疑似被降级为要点兜底")
+
+    def test_讲稿不念英文参数名(self):
+        """口播里出现 temporary_difference 这类键名，听起来像机器念表。"""
+        pattern = re.compile(r"[a-z]+_[a-z_]+")
+        for slide in self.board["slides"]:
+            hit = pattern.search(slide.get("speaker_notes") or "")
+            self.assertIsNone(hit, f"{slide['slide_id']} 讲稿含英文参数名：{hit and hit.group()}")
 
 
 if __name__ == "__main__":
