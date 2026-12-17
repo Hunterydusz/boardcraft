@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "name": "repo-gen-mcp",
+  "display_name": "基座端点与适配器管线",
+  "description": "板书三件套生成：gen_outline → gen_script → gen_board。走 OpenAI 兼容端点（端点/模型/密钥全走环境变量，不入库），按 config/adapters/manifest.json 选科目适配器；适配器缺失时以基座继续并标 degraded:true + E_ADAPTER_MISSING，链路不中断。gen_script 出口即判契约：正文数字必须写成 {{calc:公式id|入参}} 占位，否则 E_BARE_NUMBER；gen_board 只落唯一一份 board.json，出现 bom*.json 或第二份板书即 E_MULTI_BOARD",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": "BoardCraft Orchestrator",
+  "namespace": "boardcraft.generation",
+  "tags": ["gen", "board", "adapter", "kml", "gate"],
+  "lifecycle": { "startup": "on-demand" },
+  "tools": [
+    {
+      "name": "gen_outline",
+      "description": "产出教学设计骨架：每考点一节点 + 若干要点。适配器缺失时走基座并标 degraded；端点不可用时回落确定性模板，provider.mode 会写成 offline，不冒充模型产出",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": { "type": "string", "enum": ["acc", "aud", "fm", "eco", "tax", "str"] },
+          "kp_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "title": { "type": "string" }
+        },
+        "required": ["subject", "kp_ids"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "degraded": { "type": "boolean" },
+          "error_code": { "type": ["string", "null"] },
+          "adapter": { "type": ["string", "null"] },
+          "provider": { "type": "object" },
+          "warnings": { "type": "array" },
+          "outline": { "type": "object" }
+        },
+        "required": ["ok", "degraded"]
+      }
+    },
+    {
+      "name": "gen_script",
+      "description": "产出讲稿。calcs 与 no_formula 必须二选一：给了公式就渲染 {{calc:公式id|键=值,...}} 占位，没公式就显式声明 no_formula。出口即跑 lint，正文出现裸数字返回 E_BARE_NUMBER（年份/日期除外）",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": { "type": "string", "enum": ["acc", "aud", "fm", "eco", "tax", "str"] },
+          "kp_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "calcs": {
+            "type": "array",
+            "description": "公式与入参，形如 [{formula_id, inputs}]",
+            "items": {
+              "type": "object",
+              "properties": {
+                "formula_id": { "type": "string" },
+                "inputs": { "type": "object" }
+              },
+              "required": ["formula_id"]
+            }
+          },
+          "no_formula": { "type": "boolean", "description": "声明本考点无计算；与 calcs 互斥" },
+          "outline": { "type": "object", "description": "可选，gen_outline 的输出" }
+        },
+        "required": ["subject", "kp_ids"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "degraded": { "type": "boolean" },
+          "error_code": { "type": ["string", "null"] },
+          "adapter": { "type": ["string", "null"] },
+          "provider": { "type": "object" },
+          "warnings": { "type": "array" },
+          "script": { "type": "object" },
+          "lint": { "type": "object" }
+        },
+        "required": ["ok", "degraded"]
+      }
+    },
+    {
+      "name": "gen_board",
+      "description": "脚本 → board.json 并写盘。只落一份 board.json；目录里已有 bom*.json 或其它板书文件时返回 E_MULTI_BOARD（BC-DEC-KML-002）。calc 块此刻 value 为 null、needs_calc=true，值由 repo-calc-mcp 回填",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": { "type": "string", "enum": ["acc", "aud", "fm", "eco", "tax", "str"] },
+          "kp_ids": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "script_text": { "type": "string" },
+          "out_dir": { "type": "string", "description": "产物目录；只写 board.json" },
+          "title": { "type": "string" },
+          "no_formula": { "type": "boolean" }
+        },
+        "required": ["subject", "kp_ids", "script_text", "out_dir"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "degraded": { "type": "boolean" },
+          "error_code": { "type": ["string", "null"] },
+          "path": { "type": ["string", "null"] },
+          "board_id": { "type": ["string", "null"] },
+          "slides": { "type": "integer" },
+          "calcs": { "type": "integer" },
+          "needs_calc": { "type": "boolean" },
+          "board": { "type": "object" }
+        },
+        "required": ["ok", "degraded"]
+      }
+    }
+  ],
+  "dependencies": {
+    "system": ["python>=3.10"],
+    "packages": [],
+    "other_skills": ["repo-calc-mcp", "repo-lint-mcp"]
+  },
+  "security": { "network_access": true, "write_scope": "workspace_only" },
+  "checkpoint": { "snapshot_required": false }
+}

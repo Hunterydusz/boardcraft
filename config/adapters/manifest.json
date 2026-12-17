@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "note": "只存适配器元信息。端点/模型/密钥一律走环境变量（BOARDCRAFT_LLM_BASE / _MODEL / _KEY），本文件入库、可公开，因此不得出现模型名与任何凭据。",
+  "base": {
+    "endpoint_env": "BOARDCRAFT_LLM_BASE",
+    "model_env": "BOARDCRAFT_LLM_MODEL",
+    "key_env": "BOARDCRAFT_LLM_KEY",
+    "timeout_env": "BOARDCRAFT_LLM_TIMEOUT"
+  },
+  "adapters": [
+    { "subject": "acc", "id": "adapter:accounting",  "status": "stub", "version": "0.0.0", "eval_snapshot": null, "note": "T807 训练；当前缺席，走基座并标 degraded" },
+    { "subject": "aud", "id": "adapter:audit",       "status": "stub", "version": "0.0.0", "eval_snapshot": null, "note": "待 T807 之后按科推进" },
+    { "subject": "fm",  "id": "adapter:finance",     "status": "stub", "version": "0.0.0", "eval_snapshot": null, "note": "待按科推进" },
+    { "subject": "eco", "id": "adapter:economics",   "status": "stub", "version": "0.0.0", "eval_snapshot": null, "note": "待按科推进" },
+    { "subject": "tax", "id": "adapter:taxation",    "status": "stub", "version": "0.0.0", "eval_snapshot": null, "note": "待按科推进" },
+    { "subject": "str", "id": "adapter:strategy",    "status": "stub", "version": "0.0.0", "eval_snapshot": null, "note": "待按科推进" }
+  ]
+}

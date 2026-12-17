@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "base": {
+    "endpoint_env": "BOARDCRAFT_LLM_BASE",
+    "model_env": "BOARDCRAFT_LLM_MODEL",
+    "key_env": "BOARDCRAFT_LLM_KEY",
+    "timeout_env": "BOARDCRAFT_LLM_TIMEOUT"
+  },
+  "adapters": [
+    {
+      "subject": "acc",
+      "id": "adapter:accounting",
+      "status": "ready",
+      "version": "0.0.0",
+      "eval_snapshot": null,
+      "note": "fixture"
+    },
+    {
+      "subject": "aud",
+      "id": "adapter:audit",
+      "status": "stub",
+      "version": "0.0.0",
+      "eval_snapshot": null,
+      "note": "fixture"
+    },
+    {
+      "subject": "fm",
+      "id": "adapter:finance",
+      "status": "stub",
+      "version": "0.0.0",
+      "eval_snapshot": null,
+      "note": "fixture"
+    },
+    {
+      "subject": "eco",
+      "id": "adapter:economics",
+      "status": "stub",
+      "version": "0.0.0",
+      "eval_snapshot": null,
+      "note": "fixture"
+    },
+    {
+      "subject": "tax",
+      "id": "adapter:taxation",
+      "status": "stub",
+      "version": "0.0.0",
+      "eval_snapshot": null,
+      "note": "fixture"
+    },
+    {
+      "subject": "str",
+      "id": "adapter:strategy",
+      "status": "stub",
+      "version": "0.0.0",
+      "eval_snapshot": null,
+      "note": "fixture"
+    }
+  ]
+}

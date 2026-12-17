@@ -27,3 +27,9 @@ bc-game-kit/godot4/_lipsample.log*
 
 # KML 评测产物（T805：报告与看板页，可由 scripts/kml_eval.py 重建）
 _build/
+
+# 本机环境变量（含模型端点与密钥）：只提交 .env.example 占位
+.env
+.env.local
+.env.production
+!.env.example
