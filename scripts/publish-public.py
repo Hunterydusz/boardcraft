@@ -348,7 +348,10 @@ def main() -> None:
             run(["git", "remote", "set-url", "origin", args.remote], cwd=out)
         else:
             run(["git", "remote", "add", "origin", args.remote], cwd=out)
-        p = run(["git", "push", "-u", "origin", "main"], cwd=out)
+        # 公开仓是"快照仓"：每次导出都在空目录里 git init 后单次提交，历史互不相干，
+        # 因此对远端永远是覆盖关系，只能 --force。这也意味着公开仓不承接 PR——
+        # 它的唯一上游是主仓，任何修改都应回到主仓再重新导出。
+        p = run(["git", "push", "--force", "-u", "origin", "main"], cwd=out)
         if p.returncode != 0:
             sys.stderr.write(p.stderr.decode("utf-8", "replace"))
             fail(3, "推送失败。")

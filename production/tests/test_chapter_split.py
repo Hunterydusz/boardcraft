@@ -114,7 +114,8 @@ class TestAnalyzeAndWrite(unittest.TestCase):
         row = cs.analyze(self._source(text="## 甲\n" + "字" * 200), target=60)
         written = cs.write_chunks(row, target=60)
         self.assertEqual(len(written), row["windows"])
-        first = (common.ROOT / written[0].replace("/", "\\")).read_text(encoding="utf-8")
+        # written 是相对仓根的 posix 路径，交给 Path 解析，别在代码里硬换反斜杠
+        first = (common.ROOT / written[0]).read_text(encoding="utf-8")
         self.assertIn("SRC-T-1 窗口 1/", first)
         self.assertIn("目标窗宽 60", first)
 
