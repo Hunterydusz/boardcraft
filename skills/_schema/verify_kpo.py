@@ -28,9 +28,11 @@ REQUIRED = {
     "types", "def", "formulas", "common_errors", "source_refs",
     "render_hints", "golden_set_id", "status", "rev",
 }
-ALLOWED = REQUIRED | {"reviewer", "notes"}
+ALLOWED = REQUIRED | {"reviewer", "notes", "provisional"}
 TYPES = {"single_choice", "multiple_choice", "calculation", "judgment", "short_answer", "comprehensive"}
-STATUS = {"draft", "reviewed", "frozen"}
+# provisional = 暂认放行（BC-DEC-KML-004），与 repo-kp-mcp 的 validate.py 保持同一口径。
+# 本脚本已不是门禁入口，但口径相反会误导追溯，故同步维护。
+STATUS = {"draft", "provisional", "reviewed", "frozen"}
 LAYOUTS = {"one_axis_six_col", "table", "formula_block", "flow", "none"}
 
 report: list[tuple[str, str, str]] = []
@@ -108,6 +110,20 @@ def check_node(path: Path, node: dict) -> None:
         for ref in node["source_refs"]:
             if not ref.get("verified"):
                 err("KP-03d", where, f"来源未核实：{ref.get('doc')} {ref.get('clause')}")
+    if node["status"] == "provisional":  # KP-03e/f/g 暂认
+        pv = node.get("provisional")
+        if not isinstance(pv, dict):
+            err("KP-03e", where, "provisional 状态必须有 provisional 块")
+        else:
+            for k in ("decided_by", "decided_at", "ticket"):
+                if not str(pv.get(k) or "").strip():
+                    err("KP-03e", where, f"provisional.{k} 为空")
+        if str(node.get("reviewer") or "").strip():
+            err("KP-03f", where, "provisional 条目不得有 reviewer（暂认不是签字）")
+        if not node["source_refs"]:
+            err("KP-03", where, "provisional 必须有 source_refs")
+        if str(node.get("def") or "").startswith("【待校】"):
+            err("KP-03g", where, "provisional 的定义不得仍是【待校】占位")
     if node["status"] == "frozen" and not node["golden_set_id"]:
         err("KP-03b", where, "frozen 必须有 golden_set_id")
     if node["golden_set_id"] and not GOLDEN_RE.match(node["golden_set_id"]):

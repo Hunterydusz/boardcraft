@@ -256,6 +256,15 @@ def cmd_check(a) -> int:
         print(f"  - {r['kp_id']}：{'；'.join(r['blocked'])}")
     if not blocked:
         print("[check] 全部可进入人工核对（内容是否忠于原文仍只能人判）")
+
+    items = ledger.get("items") or []
+    prov = [it for it in items if it.get("state") == "provisional"]
+    signed = [it for it in items if it.get("state") in ("verified", "promoted")]
+    pending = [it for it in items if it.get("state") == "pending"]
+    print(f"[check] 状态：已签 {len(signed)} / 暂认 {len(prov)} / 待签 {len(pending)}")
+    if prov:
+        # 欠账必须每次都露头，否则"先暂认"会安静地变成"永久算核过"。
+        print(f"[check] 欠账：{len(prov)} 条暂认未经人工核，待人抽检签字（T802B GUI 入口）")
     # 这不是门禁：待补项存在是正常状态，不该让 CI 红。真正的门禁是 apply 时的校验。
     return 0
 
@@ -472,13 +481,168 @@ def cmd_verify(a) -> int:
         if not (node.get("reviewer") or "").strip():
             bad.append(f"{it['kp_id']}：节点无 reviewer（疑似手改节点绕过 promote）")
 
-    print(f"[verify] 已签 {signed} 条 / 台账共 {len(ledger.get('items') or [])} 条")
+    # 暂认侧（BC-DEC-KML-004）：不许有任何"像签过"的痕迹，台账与节点必须同为 provisional
+    prov = 0
+    for it in ledger.get("items") or []:
+        if it.get("state") != "provisional":
+            continue
+        prov += 1
+        kp = it.get("kp_id", "?")
+        if (it.get("reviewer") or "").strip():
+            bad.append(f"{kp}：台账 provisional 却有 reviewer，暂认被写成了签字")
+        if (it.get("reviewed_at") or "").strip():
+            bad.append(f"{kp}：台账 provisional 却有 reviewed_at")
+        if not isinstance(it.get("provisional"), dict):
+            bad.append(f"{kp}：台账 provisional 缺 provisional 块（决策人/日期/工单）")
+        for ref in it.get("source_refs") or []:
+            if ref.get("verified") is True:
+                bad.append(f"{kp}：provisional 条目的来源被标成 verified=true")
+        node_path = SUBJECT_DIR / f"{kp}.json"
+        if not node_path.is_file():
+            bad.append(f"{kp}：台账 provisional 但节点文件不存在")
+            continue
+        node = json.loads(node_path.read_text(encoding="utf-8"))
+        if node.get("status") != "provisional":
+            bad.append(f"{kp}：台账 provisional 但节点 status={node.get('status')}")
+        if (node.get("reviewer") or "").strip():
+            bad.append(f"{kp}：节点 provisional 却有 reviewer")
+
+    print(f"[verify] 已签 {signed} 条 / 暂认 {prov} 条 / 台账共 {len(ledger.get('items') or [])} 条")
     for b in bad:
         print(f"  [FAIL] {b}")
     if bad:
         print("[AG8] FAIL：签字来源可疑")
         return 1
-    print("[AG8] PASS：已签条目签字人合法，台账与节点一致")
+    if prov:
+        print(f"[AG8] PASS：已签条目签字人合法，台账与节点一致（另有 {prov} 条暂认，"
+              f"未计入已签，待人工抽检）")
+    else:
+        print("[AG8] PASS：已签条目签字人合法，台账与节点一致")
+    return 0
+
+
+def _fill_content(item: Dict[str, Any], node: Dict[str, Any]) -> None:
+    """把台账里的成稿内容写进节点，但**不**写 reviewer。
+
+    这是暂认能出板书的前提：节点的 `def` 一直是【待校】占位，板书生成器拿到占位
+    就等于拿到空题。内容来自 AI 初校稿（台账 `def_final`），责任仍在人——所以
+    status 停在 provisional，`reviewer` 与 `source_refs[].verified` 都不动。
+    """
+    if (item.get("def_final") or "").strip():
+        node["def"] = item["def_final"].strip()
+    if item.get("common_errors"):
+        node["common_errors"] = item["common_errors"]
+    if item.get("source_refs"):
+        node["source_refs"] = item["source_refs"]
+
+
+def cmd_provisional(a) -> int:
+    """把待签条目置为「暂认放行」（BC-DEC-KML-004）。
+
+    为什么需要这个状态：签字要排期，而开发不能等。原来的三态只有「签了」和
+    「没签」，没签就连板书都不许出，结果是整条 KML 线停在 T802 上。
+
+    但它**不是**签字，所以这里刻意做三件事：
+      1. 不写 reviewer、不写 reviewed_at、不改 source_refs[].verified
+      2. 必须记 decided_by / decided_at / ticket，谁决定的、哪天、哪张工单
+      3. 只处理 pending；已 verified/promoted 的不动，避免把真签降级成暂认
+
+    欠账要可数。`check` 与看板都会报「暂认待抽检 N 条」，GUI 抽检入口（T802B）
+    就是照这份清单干活，签完才转 reviewed。
+    """
+    who = (getattr(a, "decided_by", "") or "").strip()
+    if not who:
+        raise SystemExit("[FAIL] 必须显式给 --decided-by（谁同意先不人工核，要留名）")
+    if _is_human(who) is False:
+        # 决策人不是签字人，可以是任何自然人；但用代理标识当决策人等于无人负责
+        raise SystemExit(f"[FAIL] decided_by「{who}」是代理标识，必须写真实决策人")
+    when = (getattr(a, "date", None) or dt.date.today().isoformat()).strip()
+    if not DATE_RE.match(when):
+        raise SystemExit(f"[FAIL] --date 须为 YYYY-MM-DD，收到「{when}」")
+    if dt.date.fromisoformat(when) > dt.date.today():
+        raise SystemExit("[FAIL] --date 晚于今天")
+
+    ids = [s.strip() for s in (getattr(a, "ids", None) or "").split(",") if s.strip()]
+    ledger = load_ledger()
+    items = ledger.get("items") or []
+    by_id = {it["kp_id"]: it for it in items}
+    if ids:
+        unknown = [i for i in ids if i not in by_id]
+        if unknown:
+            raise SystemExit(f"[FAIL] 台账里没有：{', '.join(unknown)}")
+
+    block = {"decided_by": who, "decided_at": when, "ticket": "T802",
+             "reason": "开发期不阻挡：先按暂认放行，真实抽检与签字后置到 GUI 入口（T802B）"}
+
+    done: List[str] = []
+    refilled: List[str] = []
+    skipped: List[str] = []
+    for it in items:
+        kp = it["kp_id"]
+        if ids and kp not in ids:
+            continue
+        state = it.get("state")
+        node_path = SUBJECT_DIR / f"{kp}.json"
+        if not node_path.is_file():
+            skipped.append(f"{kp}(无节点)")
+            continue
+        node = json.loads(node_path.read_text(encoding="utf-8"))
+        def_is_placeholder = str(node.get("def") or "").startswith(PLACEHOLDER)
+
+        if state in ("verified", "promoted"):
+            skipped.append(f"{kp}({state})")
+            continue
+        if state == "provisional":
+            # 已经暂认过：只有当节点定义还是【待校】占位时才补写内容。
+            # 这是为了让"暂认"真的能出板书——占位定义出不了题，等于没放行。
+            if not def_is_placeholder:
+                skipped.append(f"{kp}(已有内容)")
+                continue
+            _fill_content(it, node)
+            if a.write:
+                node_path.write_text(json.dumps(node, ensure_ascii=False, indent=2) + "\n",
+                                     encoding="utf-8")
+            refilled.append(kp)
+            continue
+        if str(node.get("status")) == "frozen":
+            skipped.append(f"{kp}(节点已 frozen)")
+            continue
+
+        it["state"] = "provisional"
+        it["provisional"] = dict(block)
+        # 显式清空，防止历史脏数据里残留 reviewer 让暂认看起来像签字
+        it["reviewer"] = None
+        it["reviewed_at"] = None
+        for ref in it.get("source_refs") or []:
+            ref["verified"] = False
+
+        node["status"] = "provisional"
+        node["provisional"] = dict(block)
+        node.pop("reviewer", None)
+        _fill_content(it, node)
+        done.append(kp)
+
+        if a.write:
+            node_path.write_text(json.dumps(node, ensure_ascii=False, indent=2) + "\n",
+                                 encoding="utf-8")
+
+    if a.write and (done or refilled):
+        ledger["updated"] = when
+        (SUBJECT_DIR / "review-ledger.json").write_text(
+            json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    total = len(items)
+    n_prov = sum(1 for it in items if it.get("state") == "provisional")
+    print(f"[provisional] {'已写盘' if a.write else 'dry-run'}：本轮新转 {len(done)} 条，"
+          f"补写内容 {len(refilled)} 条，暂认合计 {n_prov}/{total} 条")
+    if skipped:
+        print(f"  跳过 {len(skipped)} 条：{', '.join(skipped[:6])}"
+              + (" …" if len(skipped) > 6 else ""))
+    if done:
+        print(f"  决策人：{who}　日期：{when}　工单：T802")
+        print("  注意：这些条目**未**经人工核过，未写 reviewer，不得据以冻结或对外声明已校。")
+    if not a.write and done:
+        print("\n以上为 dry-run；加 --write 才会写入。")
     return 0
 
 
@@ -490,6 +654,7 @@ def main(argv=None) -> int:
         ("prepare", cmd_prepare, "生成签字单与回填 CSV"),
         ("check", cmd_check, "只报机器可判的待补项"),
         ("apply", cmd_apply, "读回填 CSV 推进台账"),
+        ("provisional", cmd_provisional, "置为暂认放行（不签字，BC-DEC-KML-004）"),
         ("verify", cmd_verify, "防伪校验：已签条目必须签的是人（AG8）"),
     ):
         p = sub.add_parser(name, help=helptext)
@@ -499,6 +664,11 @@ def main(argv=None) -> int:
             p.add_argument("--write", action="store_true", help="真写盘并 promote")
             p.add_argument("--csv", default=None,
                            help="回填表路径（默认 _build/signoff/<科目>-signoff.csv）")
+        if name == "provisional":
+            p.add_argument("--write", action="store_true", help="真写盘")
+            p.add_argument("--decided-by", default="", help="决策人姓名（必填，不可写代理标识）")
+            p.add_argument("--date", default=None, help="决策日期，默认今天")
+            p.add_argument("--ids", default="", help="只处理这些 kp_id，逗号分隔")
         p.set_defaults(func=fn)
     args = ap.parse_args(argv)
     set_root(args.root)

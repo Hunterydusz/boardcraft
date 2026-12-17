@@ -18,9 +18,12 @@ REQUIRED = {
     "types", "def", "formulas", "common_errors", "source_refs",
     "render_hints", "golden_set_id", "status", "rev",
 }
-ALLOWED = REQUIRED | {"reviewer", "notes"}
+ALLOWED = REQUIRED | {"reviewer", "notes", "provisional"}
 TYPES = {"single_choice", "multiple_choice", "calculation", "judgment", "short_answer", "comprehensive"}
-STATUS = {"draft", "reviewed", "frozen"}
+# provisional = 暂认放行（BC-DEC-KML-004）：机器初校通过、业主决定先不阻挡开发，
+# **未经人工核过**。它不等于 reviewed，不得据以冻结、不得出现在对外交付声明里。
+# 加它是因为原来的三态逼着人"要么全签要么全线停"，而现实是签字要排期。
+STATUS = {"draft", "provisional", "reviewed", "frozen"}
 LAYOUTS = {"one_axis_six_col", "table", "formula_block", "flow", "none"}
 
 SEVERITY = {  # 哪些编号是阻断级（与 KML §4.3 一致：KP-04 / KP-08 只告警）
@@ -125,6 +128,26 @@ def check_node(node: Dict[str, Any], filename: str, formula_ids: set, rep: Repor
         for ref in node["source_refs"]:
             if not ref.get("verified"):
                 rep.add("KP-03d", where, f"来源未核实：{ref.get('doc')} {ref.get('clause')}")
+    # ---- KP-03e/f/g 暂认（provisional）的四条硬约束 ----
+    # 核心是第 2 条：暂认条目**不许**有 reviewer。暂认是「先不做人工核」的书面记录，
+    # 一旦挂上人名，下游就再也分不清"人核过"和"人同意先不核"了。
+    if node["status"] == "provisional":
+        pv = node.get("provisional")
+        if not isinstance(pv, dict):
+            rep.add("KP-03e", where, "provisional 状态必须有 provisional 块",
+                    '形如 {"decided_by": 决策人, "decided_at": "YYYY-MM-DD", "ticket": "T802"}')
+        else:
+            for k in ("decided_by", "decided_at", "ticket"):
+                if not str(pv.get(k) or "").strip():
+                    rep.add("KP-03e", where, f"provisional.{k} 为空")
+        if str(node.get("reviewer") or "").strip():
+            rep.add("KP-03f", where, "provisional 条目不得有 reviewer（暂认不是签字）",
+                    "人工核过后才写 reviewer 并转 reviewed")
+        if not node["source_refs"]:
+            rep.add("KP-03", where, "provisional 必须有 source_refs", "暂认也不接受无出处")
+        if str(node.get("def") or "").startswith("【待校】"):
+            rep.add("KP-03g", where, "provisional 的定义不得仍是【待校】占位",
+                    "暂认的前提是已有成稿定义，只是没人核")
     if node["status"] == "frozen" and not node["golden_set_id"]:
         rep.add("KP-03b", where, "frozen 必须有 golden_set_id")
     if node["golden_set_id"] and not GOLDEN_RE.match(str(node["golden_set_id"])):

@@ -285,6 +285,7 @@ def build_report(
         by_kp.append(row)
 
     frozen = [r for r in by_kp if r["status"] == "frozen"]
+    provisional = [r for r in by_kp if r["status"] == "provisional"]
     built = [r for r in by_kp if r["status"] != "missing"]
     covered = [r for r in by_kp if r["set_covered"] == 1.0]
 
@@ -324,6 +325,11 @@ def build_report(
             "kps_total": len(by_kp),
             "kps_built": len(built),
             "kps_frozen": len(frozen),
+            # 暂认（BC-DEC-KML-004）：能出题、能进 demo，但没经人核。
+            # 单独计数，是为了让"欠账"在每一份报告里都露头——
+            # 混进 kps_built 里就再也看不出来了。
+            "kps_provisional": len(provisional),
+            "kps_reviewed_or_frozen": sum(1 for r in by_kp if r["status"] in ("reviewed", "frozen")),
             "kps_covered": len(covered),
             "coverage_rate_built": round(len(covered) / len(built), 4) if built else 0.0,
             "coverage_rate_frozen": (
@@ -359,6 +365,12 @@ def judge_coverage(report: Dict[str, Any], require_built: bool) -> Tuple[bool, L
     elif s["kps_frozen"] == 0:
         print("  [note] 当前没有 frozen 考点，§7.3 字面口径为空集恒真；"
               "以 --require-built 的已建口径为准")
+
+    # 暂认不是签过：它允许出题，但不允许用来把 G3 说成"已校覆盖"。
+    # 这里只提示不判红——判红就等于暂认没有放行，和 BC-DEC-KML-004 的初衷相反。
+    if s.get("kps_provisional"):
+        print(f"  [note] {s['kps_provisional']} 条为暂认（未人工核），"
+              f"已计入已建口径，但不计入已校口径")
 
     if require_built:
         missing = [r["kp_id"] for r in report["by_kp"]
@@ -496,6 +508,7 @@ td.na{{color:var(--mute);text-align:center}}
   <div class="card"><div class="k">已有题集</div><div class="v">{s['kps_covered']}</div></div>
   <div class="card"><div class="k">覆盖率（已建）</div><div class="v">{cov_built}</div></div>
   <div class="card"><div class="k">覆盖率（已冻结）</div><div class="v">{cov_frozen}</div></div>
+  <div class="card"><div class="k">暂认待抽检</div><div class="v">{s.get('kps_provisional', 0)}</div></div>
   <div class="card"><div class="k">弱项考点</div><div class="v">{len(s['weak_kps'])}</div></div>
   <div class="card"><div class="k">阻断</div><div class="v">{blocked}</div></div>
 </div>
@@ -506,6 +519,8 @@ td.na{{color:var(--mute);text-align:center}}
 <div class="note">
 「—」表示当前没有对应产物、该指标未测（<b>不是 0 分</b>）。产物层四项需要
 <code>--boards</code> 提供板书才会出数。弱项考点：{weak}。
+「暂认待抽检」是按 BC-DEC-KML-004 先放行、但<b>没有人签过字</b>的考点数；
+它们算「已建」，不算「已校」。
 </div>
 </body></html>
 """

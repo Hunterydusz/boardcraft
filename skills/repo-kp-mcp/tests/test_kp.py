@@ -196,6 +196,52 @@ class TestCycleFinder(unittest.TestCase):
         self.assertTrue(rep.ok)
 
 
+class TestProvisional(unittest.TestCase):
+    """暂认放行（BC-DEC-KML-005）的四条硬约束。
+
+    这个状态存在的唯一理由是「签字排期，开发不等」。它一旦长得像签字，
+    下游就再也分不清哪些考点真被人核过——所以负例比正例更重要。
+    """
+
+    def _base(self):
+        with FixtureRoot("ok-3kp"):
+            from kp_mcp.store import load_subject
+            index, nodes = load_subject("acc")
+        node = nodes["kp-acc-01-01"]
+        node["status"] = "provisional"
+        node["provisional"] = {"decided_by": "项目负责人", "decided_at": "2026-12-17",
+                               "ticket": "T802", "reason": "先放行"}
+        node.pop("reviewer", None)
+        node["def"] = "会计是以货币为主要计量单位，反映和监督单位经济活动的一种经济管理工作。"
+        for ref in node.get("source_refs") or []:
+            ref["verified"] = False
+        return index, nodes
+
+    def _codes(self, rep):
+        return {i["code"] for i in rep.items if i["severity"] == "error"}
+
+    def test_provisional_ok(self):
+        index, nodes = self._base()
+        rep = validate_subject(index, nodes, set())
+        self.assertTrue(rep.ok, [i for i in rep.items if i["severity"] == "error"])
+
+    def test_provisional_with_reviewer_is_error(self):
+        index, nodes = self._base()
+        nodes["kp-acc-01-01"]["reviewer"] = "某甲"
+        rep = validate_subject(index, nodes, set())
+        self.assertIn("KP-03f", self._codes(rep))
+
+    def test_provisional_without_block_is_error(self):
+        index, nodes = self._base()
+        nodes["kp-acc-01-01"].pop("provisional")
+        self.assertIn("KP-03e", self._codes(validate_subject(index, nodes, set())))
+
+    def test_provisional_placeholder_def_is_error(self):
+        index, nodes = self._base()
+        nodes["kp-acc-01-01"]["def"] = "【待校】会计的定义"
+        self.assertIn("KP-03g", self._codes(validate_subject(index, nodes, set())))
+
+
 class TestServer(unittest.TestCase):
     def test_tools_list(self):
         from kp_mcp.server import _tool_defs, handle
