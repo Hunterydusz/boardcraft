@@ -70,7 +70,7 @@
       "type": "array",
       "uniqueItems": true,
       "items": { "type": "string", "pattern": "^[a-z]{2,3}-[a-z0-9]+(-[a-z0-9]+)*$" },
-      "description": "引用 data/formulas/registry.json 的 formula_id，禁止内联公式字符串；无公式写空数组"
+      "description": "引用数据根下 formulas/registry.json 的 formula_id，禁止内联公式字符串；无公式写空数组"
     },
     "common_errors": {
       "type": "array",
