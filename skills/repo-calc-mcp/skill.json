@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0.0",
+  "name": "repo-calc-mcp",
+  "display_name": "确定性计算",
+  "description": "确定性计算：按公式注册表（数据根下的 formulas/registry.json）的白名单算术表达式求值，数字只从这里出、模型不得自算。calc_solve 逐步留痕可复算、支持按 version 重放历史口径；calc_verify 把板书里每个 calc 块重算一遍并拦二次舍入；禁 eval/exec/属性访问/下标/推导式，仅放行 min/max 两个函数",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": "BoardCraft Orchestrator",
+  "namespace": "boardcraft.knowledge",
+  "tags": ["calc", "formula", "kml", "gate", "deterministic"],
+  "lifecycle": { "startup": "resident" },
+  "tools": [
+    {
+      "name": "calc_solve",
+      "description": "按公式注册表算一个公式，返回 steps（每步带 lhs/rhs/result，可单独复算）、全精度 raw、按注册表 rounding 舍入后的 value；传 version 可重放历史口径",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "formula_id": { "type": "string", "pattern": "^acc-[a-z0-9-]+$" },
+          "inputs": { "type": "object", "description": "公式入参，键名须与注册表 inputs 声明一致" },
+          "version": { "type": "string", "description": "可选，指定历史版本重放；缺省用当前版本" }
+        },
+        "required": ["formula_id", "inputs"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "formula_id": { "type": "string" },
+          "version": { "type": "string" },
+          "replayed": { "type": "boolean" },
+          "expr": { "type": "string" },
+          "raw": { "type": "string" },
+          "value": { "type": ["number", "integer"] },
+          "value_str": { "type": "string" },
+          "rounding": { "type": "object" },
+          "steps": { "type": "array" },
+          "citation": { "type": "string" },
+          "warnings": { "type": "array" },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["ok"]
+      }
+    },
+    {
+      "name": "calc_verify",
+      "description": "扫 board.json 里所有 calc 块，按注册表重算并与板书 value 在 tolerance 内比对；板书 raw 与全精度不符、或宿主块出现 round/decimals 等键，判 E_ROUNDING_LEAK（舍入只能在 calc 内生效）",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "artifact": { "description": "board.json 对象，或其文件路径" },
+          "formula_id": { "type": "string", "description": "可选，只校验指定公式的块" }
+        },
+        "required": ["artifact"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "checked": { "type": "integer" },
+          "failed": { "type": "integer" },
+          "blocks": { "type": "array" },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["ok"]
+      }
+    },
+    {
+      "name": "calc_list_formulas",
+      "description": "列公式（可按 subject / kp_id 过滤），给上游先判断某考点有没有可算的公式，避免盲试",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": { "type": "string", "enum": ["acc", "aud", "fm", "eco", "tax", "str"] },
+          "kp_id": { "type": "string", "pattern": "^kp-(acc|aud|fm|eco|tax|str)-[0-9]{2}-[0-9]{2}$" }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "count": { "type": "integer" },
+          "formulas": { "type": "array" },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["ok"]
+      }
+    }
+  ],
+  "dependencies": {
+    "system": ["python>=3.10"],
+    "packages": [],
+    "other_skills": ["repo-kp-mcp"]
+  },
+  "security": { "network_access": false, "write_scope": "workspace_only" },
+  "checkpoint": { "snapshot_required": false }
+}

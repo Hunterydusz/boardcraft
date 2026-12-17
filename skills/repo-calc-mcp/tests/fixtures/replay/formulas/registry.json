@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0.0",
+  "subject": "acc",
+  "subject_name": "会计",
+  "updated": "2026-12-17",
+  "status": "active",
+  "note": "fixture 数据根，仅用于测试",
+  "formulas": [
+    {
+      "formula_id": "acc-dep-straight-line",
+      "kp_ids": [
+        "kp-acc-03-02"
+      ],
+      "title": "年限平均法折旧",
+      "expr": "(cost - residual_value) / 4",
+      "inputs": {
+        "cost": {
+          "type": "number",
+          "unit": "CNY"
+        },
+        "residual_value": {
+          "type": "number",
+          "unit": "CNY"
+        },
+        "useful_life": {
+          "type": "number",
+          "unit": "year",
+          "range": [
+            0.0001,
+            100
+          ]
+        }
+      },
+      "rounding": {
+        "mode": "half_up",
+        "scale": 2
+      },
+      "citation": "企业会计准则第 4 号——固定资产",
+      "version": "2.0.0",
+      "history": [
+        {
+          "version": "1.0.0",
+          "expr": "(cost - residual_value) / useful_life",
+          "inputs": {
+            "cost": {
+              "type": "number",
+              "unit": "CNY"
+            },
+            "residual_value": {
+              "type": "number",
+              "unit": "CNY"
+            },
+            "useful_life": {
+              "type": "number",
+              "unit": "year",
+              "range": [
+                0.0001,
+                100
+              ]
+            }
+          },
+          "rounding": {
+            "mode": "half_up",
+            "scale": 2
+          },
+          "citation": "企业会计准则第 4 号——固定资产（旧口径）",
+          "status": "active"
+        }
+      ],
+      "status": "active"
+    }
+  ]
+}

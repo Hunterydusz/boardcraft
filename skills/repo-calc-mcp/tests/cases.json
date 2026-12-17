@@ -1,0 +1,211 @@
+{
+  "schema_version": "1.0.0",
+  "subject": "acc",
+  "note": "26 条公式的数值自检基准。expect_value 是「按注册表 rounding 舍入后的精确字符串」，expect_raw 是未舍入全精度值（省略则视为与 expect_value 相同）。数值优先取 T803 题集里已实测过的数，保证「注册表公式 ↔ 题集答案」同一口径。",
+  "cases": [
+    {
+      "formula_id": "acc-accounting-equation",
+      "inputs": { "assets": 8000000, "liabilities": 3000000 },
+      "expect_value": "5000000",
+      "note": "对齐 gs-acc-01-04 的 5000000"
+    },
+    {
+      "formula_id": "acc-inventory-cost",
+      "inputs": {
+        "purchase_price": 100000,
+        "related_taxes": 1300,
+        "freight": 800,
+        "handling": 400,
+        "insurance": 200,
+        "other_costs": 100
+      },
+      "expect_value": "102800",
+      "note": "对齐 gs-acc-02-01 的 102800"
+    },
+    {
+      "formula_id": "acc-inventory-nrv",
+      "inputs": {
+        "estimated_selling_price": 560000,
+        "estimated_completion_cost": 0,
+        "estimated_selling_expenses": 10000,
+        "related_taxes": 5000
+      },
+      "expect_value": "545000",
+      "note": "对齐 gs-acc-02-02-001"
+    },
+    {
+      "formula_id": "acc-inventory-provision",
+      "inputs": { "cost": 800000, "net_realizable_value": 780000 },
+      "expect_value": "20000",
+      "note": "对齐 gs-acc-02-02-002"
+    },
+    {
+      "formula_id": "acc-fixed-asset-cost",
+      "inputs": {
+        "purchase_price": 200000,
+        "related_taxes": 6000,
+        "freight": 0,
+        "installation": 0,
+        "other_costs": 0
+      },
+      "expect_value": "206000",
+      "note": "对齐 gs-acc-03-01 的 206000"
+    },
+    {
+      "formula_id": "acc-dep-straight-line",
+      "inputs": { "cost": 1000000, "residual_value": 40000, "useful_life": 5 },
+      "expect_value": "192000",
+      "note": "对齐 gs-acc-03-02-001"
+    },
+    {
+      "formula_id": "acc-dep-units-of-production",
+      "inputs": {
+        "cost": 600000,
+        "residual_value": 0,
+        "actual_units": 200,
+        "total_units": 10000
+      },
+      "expect_value": "12000",
+      "note": "对齐 gs-acc-03-02-004"
+    },
+    {
+      "formula_id": "acc-dep-double-declining",
+      "inputs": { "book_value_begin": 1000000, "useful_life": 5 },
+      "expect_value": "400000",
+      "note": "对齐 gs-acc-03-02-002"
+    },
+    {
+      "formula_id": "acc-dep-sum-of-years",
+      "inputs": {
+        "cost": 1000000,
+        "residual_value": 40000,
+        "remaining_life": 5,
+        "sum_of_years": 15
+      },
+      "expect_value": "320000",
+      "note": "对齐 gs-acc-03-02-003"
+    },
+    {
+      "formula_id": "acc-amortization-straight-line",
+      "inputs": { "cost": 600000, "residual_value": 0, "useful_life": 5 },
+      "expect_value": "120000",
+      "note": "对齐 gs-acc-04-01 的 120000"
+    },
+    {
+      "formula_id": "acc-investment-property-fv-gain",
+      "inputs": { "fair_value_end": 3300000, "carrying_amount": 3000000 },
+      "expect_value": "300000",
+      "note": "对齐 gs-acc-05-01 的 300000"
+    },
+    {
+      "formula_id": "acc-lti-same-control",
+      "inputs": { "book_net_assets": 10000000, "ownership_ratio": 0.6 },
+      "expect_value": "6000000",
+      "note": "对齐 gs-acc-06-01-001"
+    },
+    {
+      "formula_id": "acc-lti-non-same-control",
+      "inputs": { "cash_paid": 1000000, "non_cash_fair_value": 2000000 },
+      "expect_value": "3000000",
+      "note": "对齐 gs-acc-06-01-002"
+    },
+    {
+      "formula_id": "acc-equity-method-investment-income",
+      "inputs": { "net_profit": 5000000, "ownership_ratio": 0.3 },
+      "expect_value": "1500000",
+      "note": "对齐 gs-acc-06-02-001"
+    },
+    {
+      "formula_id": "acc-equity-method-loss-capped",
+      "inputs": {
+        "share_of_loss": 2400000,
+        "investment_carrying_amount": 2000000
+      },
+      "expect_value": "2000000",
+      "note": "对齐 gs-acc-06-02-002（超额亏损以账面价值为限）"
+    },
+    {
+      "formula_id": "acc-revenue-allocate-price",
+      "inputs": {
+        "transaction_price": 1000000,
+        "standalone_price": 600000,
+        "total_standalone_price": 1200000
+      },
+      "expect_value": "500000",
+      "note": "对齐 gs-acc-11-01-001"
+    },
+    {
+      "formula_id": "acc-transaction-price",
+      "inputs": {
+        "fixed_consideration": 1000000,
+        "variable_consideration": 100000
+      },
+      "expect_value": "1100000",
+      "note": "对齐 gs-acc-11-01-002"
+    },
+    {
+      "formula_id": "acc-revenue-refund-liability",
+      "inputs": { "transaction_price": 100000, "expected_return_rate": 0.1 },
+      "expect_value": "10000",
+      "note": "对齐 gs-acc-11-02-001"
+    },
+    {
+      "formula_id": "acc-amortized-cost",
+      "inputs": {
+        "begin_amortized_cost": 950000,
+        "interest_income": 57000,
+        "cash_received": 50000,
+        "impairment": 0
+      },
+      "expect_value": "957000",
+      "note": "期末摊余成本：950000+57000-50000"
+    },
+    {
+      "formula_id": "acc-interest-income",
+      "inputs": { "begin_amortized_cost": 950000, "effective_rate": 0.06 },
+      "expect_value": "57000",
+      "note": "对齐 gs-acc-17-01-001（期初摊余成本×实际利率）"
+    },
+    {
+      "formula_id": "acc-fv-change-profit",
+      "inputs": { "fair_value_end": 530000, "carrying_amount": 500000 },
+      "expect_value": "30000",
+      "note": "对齐 gs-acc-17-01-002"
+    },
+    {
+      "formula_id": "acc-lease-liability-pv",
+      "inputs": { "lease_payment": 100000, "annuity_present_factor": 2.723248 },
+      "expect_value": "272324.8",
+      "note": "对齐 gs-acc-18-01-001（题集按 272325、容差 100 记）"
+    },
+    {
+      "formula_id": "acc-rou-asset",
+      "inputs": {
+        "lease_liability": "272324.80",
+        "initial_direct_cost": 5000,
+        "prepaid_rent": 50000,
+        "lease_incentive": 0
+      },
+      "expect_value": "327324.8",
+      "note": "对齐 gs-acc-18-01-002（题集按 327325、容差 100 记）"
+    },
+    {
+      "formula_id": "acc-rou-depreciation",
+      "inputs": { "cost": "327324.80", "residual_value": 0, "lease_term": 5 },
+      "expect_value": "65464.96",
+      "note": "对齐 gs-acc-18-01-003（题集按 65465、容差 2 记）"
+    },
+    {
+      "formula_id": "acc-temporary-difference",
+      "inputs": { "book_value": 500000, "tax_base": 400000 },
+      "expect_value": "100000",
+      "note": "对齐 gs-acc-19-01-001"
+    },
+    {
+      "formula_id": "acc-deferred-tax",
+      "inputs": { "temporary_difference": 200000, "tax_rate": 0.25 },
+      "expect_value": "50000",
+      "note": "对齐 gs-acc-19-02-001"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "board_id": "board-fixture-dep",
+  "kp_ids": [
+    "kp-acc-03-02"
+  ],
+  "blocks": [
+    {
+      "id": "b-dep",
+      "type": "formula",
+      "latex": "年折旧额=\\frac{1000000-40000}{5}=192000",
+      "value": 192000,
+      "calc": {
+        "formula_id": "acc-dep-straight-line",
+        "inputs": {
+          "cost": 1000000,
+          "residual_value": 40000,
+          "useful_life": 5
+        }
+      }
+    }
+  ]
+}
