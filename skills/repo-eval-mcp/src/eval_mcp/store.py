@@ -153,12 +153,9 @@ def validate_doc(doc: Dict[str, Any], path: Path) -> List[Dict[str, str]]:
         err("GS-04", f"题量 {len(items)} < 下限 {MIN_ITEMS}")
 
     calc_n = sum(1 for it in items if isinstance(it, dict) and it.get("type") == "calculation")
-    # GS-05 计算题下限：只对登记了公式的考点强制
-    if kp_has_formulas(kp_id):
-        if calc_n < MIN_CALC_ITEMS:
-            err("GS-05", f"该考点已登记公式，计算题 {calc_n} < 下限 {MIN_CALC_ITEMS}")
-    elif calc_n < MIN_CALC_ITEMS:
-        err("GS-05", f"未登记公式的考点计算题偏少（{calc_n}），仅提示", level="warn")
+    # GS-05 计算题下限：只对登记了公式的考点强制（无公式考点不适用，不提示）
+    if kp_has_formulas(kp_id) and calc_n < MIN_CALC_ITEMS:
+        err("GS-05", f"该考点已登记公式，计算题 {calc_n} < 下限 {MIN_CALC_ITEMS}")
 
     seen = set()
     registry = registered_formula_ids()
