@@ -14,8 +14,9 @@ class TestGateSelection(unittest.TestCase):
 
     def test_skip_filters(self):
         names = [g[0] for g in check_all._select("", "skill,bot")]
-        # 六道门禁：跳过 skill/bot 后剩 lint / tests / rag / license（license 见 DEC-0007）
-        self.assertEqual(names, ["lint", "tests", "rag", "license"])
+        # 七道门禁：跳过 skill/bot 后剩 ruff / lint / tests / rag / license
+        # （ruff 与公开仓 public-ci 第一道同口径；license 见 DEC-0007）
+        self.assertEqual(names, ["ruff", "lint", "tests", "rag", "license"])
 
     def test_unknown_gate_rejected(self):
         with self.assertRaises(SystemExit):

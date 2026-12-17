@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # (名称, 命令参数, 通过网络?)
 GATES: List[Tuple[str, List[str], bool]] = [
+    # 与公开仓 public-ci 的第一道同口径；ruff 缺席时 SKIP，不静默通过也不卡死
+    ("ruff", ["scripts/ruff_guard.py"], False),
     ("lint", ["scripts/wiki_index_sync.py", "--lint"], False),
     ("tests", ["scripts/run_tests.py"], False),
     ("skill", ["scripts/skill_check.py", "--run-eval"], False),
