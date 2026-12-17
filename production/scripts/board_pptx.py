@@ -39,7 +39,6 @@ from xml.sax.saxutils import escape
 
 import board_gen
 import common
-import textmetrics
 from textmetrics import (  # 画布常量与字宽算法统一由 textmetrics 提供，避免生成/渲染两套数字漂移
     BODY_SIZE,
     BOTTOM_LIMIT,
@@ -50,9 +49,11 @@ from textmetrics import (  # 画布常量与字宽算法统一由 textmetrics �
     MARGIN_X,
     SMALL_SIZE,
     TITLE_SIZE,
-    char_width as _char_width,
+    # 下面两个别名模块内不用，是刻意 re-export：测试经 board_pptx._char_width /
+    # board_pptx._measure 校验"生成侧与渲染侧用的是同一套字宽算法"，删掉会让该断言失去意义。
+    char_width as _char_width,  # noqa: F401
     fit_lines as _fit_lines,
-    measure as _measure,
+    measure as _measure,  # noqa: F401
     truncate as _truncate,
 )
 

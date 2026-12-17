@@ -6,7 +6,10 @@ import board_gen
 import common
 from raq_evaluator import RaqEvaluator
 
+from tests._support import requires_private_data
 
+
+@requires_private_data
 class TestEndToEndSmoke(unittest.TestCase):
     def _stable_card(self):
         manifest = common.load_json(common.CARD_MANIFEST)

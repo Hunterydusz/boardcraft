@@ -1,6 +1,5 @@
 """人工核验清单（review_queue.py）单元测试：按来源聚合 + reviewed 进度渲染。"""
 
-import json
 import tempfile
 import unittest
 from pathlib import Path

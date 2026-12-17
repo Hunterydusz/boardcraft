@@ -6,6 +6,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from tests._support import requires_private_data
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import board_video
@@ -182,6 +184,7 @@ class TestRegistry(unittest.TestCase):
             self.assertEqual(0, board_video.verify_registry(root))
 
 
+@requires_private_data
 class TestDryRun(unittest.TestCase):
     def test_dry不落盘(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -203,6 +206,7 @@ class TestDryRun(unittest.TestCase):
             self.assertGreaterEqual(plan["seconds"], board_video.MIN_SLIDE_SECONDS)
 
 
+@requires_private_data
 class TestThemeOverride(unittest.TestCase):
     def test_深色主题换深底色与暗调callout(self):
         import board_pptx
@@ -224,6 +228,7 @@ class TestThemeOverride(unittest.TestCase):
             self.assertEqual("light", json.loads(path.read_text(encoding="utf-8"))["theme"]["mode"])
 
 
+@requires_private_data
 class TestOutputTier(unittest.TestCase):
     """输出档：版面恒 1280×720，只放大截图位图；登记区分成片画布与板书画布。"""
 

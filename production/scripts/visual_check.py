@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import math
 import re
 import subprocess
 import tempfile
@@ -22,7 +21,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import common
-from config import Config
 
 MANIM_DIR = common.ROOT / "manim"
 REPORT_PATH = common.MANIFESTS / "visual-report.json"

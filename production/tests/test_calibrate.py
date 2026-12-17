@@ -4,6 +4,8 @@ import sys
 import unittest
 from pathlib import Path
 
+from tests._support import requires_private_data
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import mp3_duration
@@ -42,6 +44,7 @@ class TestMp3Duration(unittest.TestCase):
         self.assertEqual(576, info["samples"])
 
 
+@requires_private_data
 class TestCalibrate(unittest.TestCase):
     def test_按注入测量值算语速(self):
         def fake(text, voice, rate):

@@ -4,7 +4,6 @@
 标题必须能起新窗口（否则一章被切散后无法判断归属），且切分只写派生层。
 """
 
-import json
 import tempfile
 import unittest
 from pathlib import Path

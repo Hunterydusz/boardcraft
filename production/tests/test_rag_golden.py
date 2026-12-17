@@ -8,9 +8,12 @@ import unittest
 
 import common
 
+from tests._support import requires_private_data
+
 GOLDEN_PATH = common.MANIFESTS / "rag-golden.json"
 
 
+@requires_private_data
 class TestRagGolden(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

@@ -2,7 +2,7 @@
 
 考点本体（KPO）的读写入口：章节树、单考点、覆盖核算，外加 **KP-01–KP-08 入库校验**。
 
-数据在 `BoardCraft.Agent/data/kpo/<subject>/`（`index.json` + `kp-*.json`），只由本仓写；V4 与二期 L6 只读（[BC-DEC-KML-003](../../docs/decisions/BC-DEC-KML-003-kml-data-ownership-readonly.md)）。
+数据在 `data/kpo/<subject>/`（`index.json` + `kp-*.json`），只由本仓写；下游生产线与二期 L6 一律只读，不回写。
 
 ## 工具
 

@@ -72,7 +72,7 @@ class TestTextParsers(unittest.TestCase):
         self.assertEqual("code", result.doc["blocks"][0]["type"])
 
     def test_docx与xlsx按依赖跳过(self):
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory():
             docx = parsers.DocxParser()
             xlsx = parsers.XlsxParser()
         if not docx.supported():

@@ -2,7 +2,8 @@
 
 L2 质量门禁，**全链路唯一阻断点**。对 `board.json`、卡片集与配置执行 L0xx–L3xx 校验，`ok=false` 时上层不得进入 L3（配音）/ L4（渲染）。
 
-> 决策依据：[BC-DEC-ORC-003](../../docs/decisions/BC-DEC-ORC-003-l2l5l7-ownership.md)（为什么只补 L2 这一个包）、[BC-DEC-KML-002](../../docs/decisions/BC-DEC-KML-002-board-json-single-artifact.md)（为什么出现 `bom*.json` 直接判失败）。
+> 设计取舍：整条生产线只保留这一个阻断点，因此 L2 只做校验、不做修复；板书规范只允许 `board.json`
+> 一个文件，出现 `bom*.json` 之类的第二份板书一律判失败，不设例外。
 
 ## 工具
 

@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import board_audit
 import tts_script
 import manim_render
-import tts_script
 
 
 def _board(points=None, title="内部控制审计", target=None):

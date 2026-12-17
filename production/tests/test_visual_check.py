@@ -2,6 +2,8 @@
 
 import unittest
 
+from tests._support import requires_private_data
+
 import visual_check
 
 
@@ -20,6 +22,7 @@ def _board(asset_path):
     }
 
 
+@requires_private_data
 class TestVisualAsset(unittest.TestCase):
     def test_real_asset_with_raw_prefix_not_residual(self):
         # 真实素材以 raw/assets/ 前缀引用：规范化后应能命中，不报残留

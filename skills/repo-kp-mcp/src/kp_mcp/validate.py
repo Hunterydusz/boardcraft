@@ -107,7 +107,7 @@ def check_node(node: Dict[str, Any], filename: str, formula_ids: set, rep: Repor
             rep.add("KP-02b", where, f"formula_id 格式非法：{f}", "形如 acc-deferred-tax")
         elif f not in formula_ids:
             rep.add("KP-02c", where, f"formula_id 未在注册表登记：{f}",
-                    f"先在 {{{{data_root}}}}/formulas/registry.json 登记（T804）")
+                    "先在 {{data_root}}/formulas/registry.json 登记（T804）")
 
     # ---- KP-08 错因权重 ----
     for ce in node["common_errors"]:

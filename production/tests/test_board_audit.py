@@ -11,7 +11,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 import board_audit
 import board_pptx
-import textmetrics
 
 LONG = ("内部控制审计的对象是对财务报告内部控制有效性发表审计意见，范围涵盖企业层面控制与业务流程层面控制，"
         "需结合重要性水平与风险评估结果确定拟测试的控制及其覆盖期间")

@@ -27,7 +27,6 @@ import argparse
 from typing import Any, Dict, List, Optional
 
 import common
-from config import Config
 from rag_retriever import RagRetriever
 
 GOLDEN_PATH = common.MANIFESTS / "rag-golden.json"

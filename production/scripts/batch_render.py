@@ -23,16 +23,13 @@
 from __future__ import annotations
 
 import argparse
-import json
 import sys
 import traceback
-from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List
 
 import common
 import board_audit
 import board_video
-import manim_render
 import render_pipeline as rp
 from config import Config
 
@@ -68,7 +65,6 @@ def _process_one(card: Dict[str, Any], args: argparse.Namespace) -> Dict[str, An
     try:
         board, board_path, issues = rp.resolve_board(ns)
         result["board"] = common.rel_posix(board_path)
-        slug = board.get("meta", {}).get("title", board_path.stem)
 
         # 出片门禁：板 Lint 存在 ERROR → 阻断该卡，不配音、不渲染、不合成。
         errors = [i for i in issues if i.startswith("[ERROR]")]

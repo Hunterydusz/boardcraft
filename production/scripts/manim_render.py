@@ -493,7 +493,7 @@ def main() -> None:
     manim_installed = manim_available()
     if not manim_installed:
         print("  未检测到 manim：已生成可执行骨架；安装后运行：")
-        print(f"    pip install manim")
+        print("    pip install manim")
         print(f"    manim render {common.rel_posix(scene_path)} {scene_class} -ql")
         return
 

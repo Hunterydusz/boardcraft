@@ -38,14 +38,17 @@ preview/
 
 ```powershell
 $b = 'C:\Program Files\Blender Foundation\Blender 5.3\blender.exe'
-$s = 'E:\Workshop\BoardCraft.Agent\bc-game-kit\blender\build_panda_teacher.py'
+$s = '.\build_panda_teacher.py'
 
 & $b -b --factory-startup -P $s -- `
-  --out "E:/Workshop/BoardCraft.Agent/bc-game-kit/exports" `
-  --preview "E:/Workshop/BoardCraft.Agent/bc-game-kit/preview/panda_front.png" `
-  --viseme-preview "E:/Workshop/BoardCraft.Agent/bc-game-kit/preview/panda_viseme_C.png" `
+  --out ..\exports `
+  --preview ..\preview\panda_front.png `
+  --viseme-preview ..\preview\panda_viseme_C.png `
   --turntable
 ```
+
+> 上述路径是相对 `bc-game-kit/blender/` 的示例。`preview/` 与 `exports/` 属于内部渲染产物目录，
+> 不随公开仓分发；公开仓只包含本目录下的建模脚本。
 
 参数：
 

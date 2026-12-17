@@ -14,7 +14,6 @@ from __future__ import annotations
 
 import argparse
 import statistics
-from pathlib import Path
 from typing import Any, Dict, List
 
 import common

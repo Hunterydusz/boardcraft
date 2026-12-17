@@ -1,6 +1,6 @@
 # lint 侧最小板书契约（board.json 1.0.0）
 
-本文件只描述 **lint 会检查的字段**，不是完整板书规范。完整 schema 由 `repo-gen-mcp`（T806）持有；两侧冲突时以 T806 契约 + `docs/KNOWLEDGE_MODEL_LAYER.md` §6.4 为准，并回改本文件。
+本文件只描述 **lint 会检查的字段**，不是完整板书规范。完整 schema 由 `repo-gen-mcp`（T806）持有；两侧冲突时以 T806 契约为准，并回改本文件——lint 不自行发明字段。
 
 ## 顶层
 

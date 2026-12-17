@@ -2,7 +2,7 @@
 
 本文件是 `repo-kp-mcp` 与**上游写方**（KML 数据维护）、**下游读方**（L1 板书编排、`repo-calc-mcp`、`repo-eval-mcp`）之间的最小契约。
 
-Schema 权威在 `skills/_schema/kp_node.schema.json`（17 属性 / 15 必填 / `additionalProperties=false`），规则依据 `docs/KNOWLEDGE_MODEL_LAYER.md` §4.2–§4.3。本文件只讲"调用方要对齐什么"，不复制 schema 全文。
+Schema 权威在 `skills/_schema/kp_node.schema.json`（17 属性 / 15 必填 / `additionalProperties=false`）。本文件只讲"调用方要对齐什么"，不复制 schema 全文。
 
 ## 1. 一个考点的最低可信形态
 

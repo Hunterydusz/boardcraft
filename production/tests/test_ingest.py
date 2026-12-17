@@ -4,7 +4,6 @@
 """
 
 import hashlib
-import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -111,7 +110,7 @@ class TestIngest(unittest.TestCase):
         self.assertFalse(result.raw_path.exists())
 
     def test_real_run_copies_and_registers(self):
-        f = self._write_inbox("a.txt", "real content")
+        self._write_inbox("a.txt", "real content")
         pipe = self._make_pipeline(dry_run=False)
         results = pipe.run()
 
@@ -168,7 +167,7 @@ class TestIngest(unittest.TestCase):
 
     def test_asset_source_page_has_no_placeholder(self):
         # 图片素材来源页不写「待补/待核验」占位，避免进入 RAG 噪声与 Lint WARN
-        f = self._write_inbox("fig.png", "binary")
+        self._write_inbox("fig.png", "binary")
         pipe = self._make_pipeline(dry_run=False)
         pipe.run()
         page = self.wiki / "sources" / "SRC-AST-0001.md"

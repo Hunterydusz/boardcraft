@@ -71,7 +71,6 @@ def cmd_rules(_args) -> int:
 
 def cmd_snapshot(args) -> int:
     cases = _collect()
-    payload = {"version": RULES_VERSION, "cases": cases}
     digest = _digest(cases)
     if args.action == "write":
         SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)

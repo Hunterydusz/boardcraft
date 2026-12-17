@@ -4,7 +4,10 @@ import unittest
 
 import common
 
+from tests._support import requires_private_data
 
+
+@requires_private_data
 class TestAssetBacklog(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
