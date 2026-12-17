@@ -300,12 +300,15 @@ def _rel(p: Path) -> str:
 
 
 def cmd_apply(a) -> int:
-    if not SIGNOFF_CSV.is_file():
-        raise SystemExit(f"[FAIL] 回填表不存在：{SIGNOFF_CSV}\n先跑 python scripts/kp_signoff.py prepare")
+    # --csv：签字人手上那份可能在别处（下载目录、共享盘），不强制塞回
+    # _build/signoff/。只读不写，指哪读哪，避免「要么复制回来要么改不了」。
+    csv_path = Path(getattr(a, "csv", None) or SIGNOFF_CSV).expanduser().resolve()
+    if not csv_path.is_file():
+        raise SystemExit(f"[FAIL] 回填表不存在：{csv_path}\n先跑 python scripts/kp_signoff.py prepare")
     ledger = load_ledger()
     by_id = {it["kp_id"]: it for it in ledger.get("items") or []}
 
-    with SIGNOFF_CSV.open("r", encoding="utf-8-sig", newline="") as f:
+    with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
         rows = list(csv.reader(f))[1:]
 
     accepts: List[str] = []
@@ -494,6 +497,8 @@ def main(argv=None) -> int:
                        help="科目目录（默认会计科；自测时可指向临时副本）")
         if name == "apply":
             p.add_argument("--write", action="store_true", help="真写盘并 promote")
+            p.add_argument("--csv", default=None,
+                           help="回填表路径（默认 _build/signoff/<科目>-signoff.csv）")
         p.set_defaults(func=fn)
     args = ap.parse_args(argv)
     set_root(args.root)
