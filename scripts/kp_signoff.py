@@ -481,7 +481,7 @@ def cmd_verify(a) -> int:
         if not (node.get("reviewer") or "").strip():
             bad.append(f"{it['kp_id']}：节点无 reviewer（疑似手改节点绕过 promote）")
 
-    # 暂认侧（BC-DEC-KML-004）：不许有任何"像签过"的痕迹，台账与节点必须同为 provisional
+    # 暂认侧（BC-DEC-KML-005）：不许有任何"像签过"的痕迹，台账与节点必须同为 provisional
     prov = 0
     for it in ledger.get("items") or []:
         if it.get("state") != "provisional":
@@ -537,7 +537,7 @@ def _fill_content(item: Dict[str, Any], node: Dict[str, Any]) -> None:
 
 
 def cmd_provisional(a) -> int:
-    """把待签条目置为「暂认放行」（BC-DEC-KML-004）。
+    """把待签条目置为「暂认放行」（BC-DEC-KML-005）。
 
     为什么需要这个状态：签字要排期，而开发不能等。原来的三态只有「签了」和
     「没签」，没签就连板书都不许出，结果是整条 KML 线停在 T802 上。
@@ -654,7 +654,7 @@ def main(argv=None) -> int:
         ("prepare", cmd_prepare, "生成签字单与回填 CSV"),
         ("check", cmd_check, "只报机器可判的待补项"),
         ("apply", cmd_apply, "读回填 CSV 推进台账"),
-        ("provisional", cmd_provisional, "置为暂认放行（不签字，BC-DEC-KML-004）"),
+        ("provisional", cmd_provisional, "置为暂认放行（不签字，BC-DEC-KML-005）"),
         ("verify", cmd_verify, "防伪校验：已签条目必须签的是人（AG8）"),
     ):
         p = sub.add_parser(name, help=helptext)

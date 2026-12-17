@@ -325,7 +325,7 @@ def build_report(
             "kps_total": len(by_kp),
             "kps_built": len(built),
             "kps_frozen": len(frozen),
-            # 暂认（BC-DEC-KML-004）：能出题、能进 demo，但没经人核。
+            # 暂认（BC-DEC-KML-005）：能出题、能进 demo，但没经人核。
             # 单独计数，是为了让"欠账"在每一份报告里都露头——
             # 混进 kps_built 里就再也看不出来了。
             "kps_provisional": len(provisional),
@@ -367,7 +367,7 @@ def judge_coverage(report: Dict[str, Any], require_built: bool) -> Tuple[bool, L
               "以 --require-built 的已建口径为准")
 
     # 暂认不是签过：它允许出题，但不允许用来把 G3 说成"已校覆盖"。
-    # 这里只提示不判红——判红就等于暂认没有放行，和 BC-DEC-KML-004 的初衷相反。
+    # 这里只提示不判红——判红就等于暂认没有放行，和 BC-DEC-KML-005 的初衷相反。
     if s.get("kps_provisional"):
         print(f"  [note] {s['kps_provisional']} 条为暂认（未人工核），"
               f"已计入已建口径，但不计入已校口径")
@@ -519,7 +519,7 @@ td.na{{color:var(--mute);text-align:center}}
 <div class="note">
 「—」表示当前没有对应产物、该指标未测（<b>不是 0 分</b>）。产物层四项需要
 <code>--boards</code> 提供板书才会出数。弱项考点：{weak}。
-「暂认待抽检」是按 BC-DEC-KML-004 先放行、但<b>没有人签过字</b>的考点数；
+「暂认待抽检」是按 BC-DEC-KML-005 先放行、但<b>没有人签过字</b>的考点数；
 它们算「已建」，不算「已校」。
 </div>
 </body></html>

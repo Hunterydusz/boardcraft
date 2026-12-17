@@ -20,7 +20,7 @@ REQUIRED = {
 }
 ALLOWED = REQUIRED | {"reviewer", "notes", "provisional"}
 TYPES = {"single_choice", "multiple_choice", "calculation", "judgment", "short_answer", "comprehensive"}
-# provisional = 暂认放行（BC-DEC-KML-004）：机器初校通过、业主决定先不阻挡开发，
+# provisional = 暂认放行（BC-DEC-KML-005）：机器初校通过、业主决定先不阻挡开发，
 # **未经人工核过**。它不等于 reviewed，不得据以冻结、不得出现在对外交付声明里。
 # 加它是因为原来的三态逼着人"要么全签要么全线停"，而现实是签字要排期。
 STATUS = {"draft", "provisional", "reviewed", "frozen"}

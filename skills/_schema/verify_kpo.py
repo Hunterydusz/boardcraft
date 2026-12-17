@@ -30,7 +30,7 @@ REQUIRED = {
 }
 ALLOWED = REQUIRED | {"reviewer", "notes", "provisional"}
 TYPES = {"single_choice", "multiple_choice", "calculation", "judgment", "short_answer", "comprehensive"}
-# provisional = 暂认放行（BC-DEC-KML-004），与 repo-kp-mcp 的 validate.py 保持同一口径。
+# provisional = 暂认放行（BC-DEC-KML-005），与 repo-kp-mcp 的 validate.py 保持同一口径。
 # 本脚本已不是门禁入口，但口径相反会误导追溯，故同步维护。
 STATUS = {"draft", "provisional", "reviewed", "frozen"}
 LAYOUTS = {"one_axis_six_col", "table", "formula_block", "flow", "none"}
