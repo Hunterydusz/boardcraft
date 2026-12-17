@@ -1,4 +1,4 @@
-# gate.ps1 — BoardCraft.Agent 编排层统一门禁入口（AG1–AG7）
+# gate.ps1 — BoardCraft.Agent 编排层统一门禁入口（AG1–AG8）
 # AG1 agents 命名/台账一致性（T007）
 # AG2 资产分层与重叠（BC-DEC-ORC-005）
 # AG3 公开边界（BC-DEC-ORC-008 / .publicignore）
@@ -6,6 +6,7 @@
 # AG5 各已交付技能包 gate（T208 lint / T801 kp / T803 eval / T804 calc）
 # AG6 KML 考点级评测（T805：G3 覆盖 + G4 回归 + 判定自测）
 # AG7 工单状态标记唯一性（T805：下一张工单可被确定算出）
+# AG8 签字来源防伪（T802A：已签条目的签字人不得是代理标识）
 # 用法：pwsh -File scripts\gate.ps1 [-SkipSkillGates]
 param([switch]$SkipSkillGates)
 
@@ -70,6 +71,13 @@ Write-Host '=== [AG7] 工单状态标记唯一性（下一张可被算出） ===
 # 工单再派一次、或把未完成的跳过，属于「状态不可信」，必须拦住。
 & pwsh -NoProfile -File (Join-Path $PSScriptRoot 'next-ticket.ps1') -Check
 if ($LASTEXITCODE -ne 0) { $failed += 'next-ticket-check' }
+
+Write-Host ''
+Write-Host '=== [AG8] 签字来源防伪（已签条目必须签的是人） ===' -ForegroundColor Cyan
+# 拦得住的是「让模型给自己盖章」这种最省事的造假；拦不住的是「人签了但没真核」，
+# 那部分只能靠 T802 的人工责任，不靠脚本。
+& python (Join-Path $PSScriptRoot 'kp_signoff.py') verify
+if ($LASTEXITCODE -ne 0) { $failed += 'kp-signoff-verify' }
 
 Write-Host ''
 if ($failed.Count -gt 0) {
