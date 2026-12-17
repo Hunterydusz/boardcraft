@@ -1,10 +1,11 @@
-# gate.ps1 — BoardCraft.Agent 编排层统一门禁入口（AG1–AG6）
+# gate.ps1 — BoardCraft.Agent 编排层统一门禁入口（AG1–AG7）
 # AG1 agents 命名/台账一致性（T007）
 # AG2 资产分层与重叠（BC-DEC-ORC-005）
 # AG3 公开边界（BC-DEC-ORC-008 / .publicignore）
 # AG4 agents 门禁自测
 # AG5 各已交付技能包 gate（T208 lint / T801 kp / T803 eval / T804 calc）
 # AG6 KML 考点级评测（T805：G3 覆盖 + G4 回归 + 判定自测）
+# AG7 工单状态标记唯一性（T805：下一张工单可被确定算出）
 # 用法：pwsh -File scripts\gate.ps1 [-SkipSkillGates]
 param([switch]$SkipSkillGates)
 
@@ -62,6 +63,13 @@ if ($LASTEXITCODE -ne 0) { $failed += 'KML-G3' }
 # G4：首次跑没有基线会自动建立；之后每次都必须无退化
 & python (Join-Path $PSScriptRoot 'kml_eval.py') regress
 if ($LASTEXITCODE -ne 0) { $failed += 'KML-G4' }
+
+Write-Host ''
+Write-Host '=== [AG7] 工单状态标记唯一性（下一张可被算出） ===' -ForegroundColor Cyan
+# 只认标题尾部 `—— **`done`（日期）**`。两种写法并存会让 next-ticket 把已完成的
+# 工单再派一次、或把未完成的跳过，属于「状态不可信」，必须拦住。
+& pwsh -NoProfile -File (Join-Path $PSScriptRoot 'next-ticket.ps1') -Check
+if ($LASTEXITCODE -ne 0) { $failed += 'next-ticket-check' }
 
 Write-Host ''
 if ($failed.Count -gt 0) {
