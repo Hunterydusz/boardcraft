@@ -1,0 +1,29 @@
+{
+  "skill_id": "skill_question_bank_build",
+  "version": "0.2.0",
+  "cases": [
+    {
+      "id": "E-QB-001",
+      "kind": "valid",
+      "check": "schema",
+      "target": "examples/good-01.json",
+      "expect": "pass",
+      "note": "题卡字段齐全，type=question、status=draft、选项 ≥2、答案与解析非空"
+    },
+    {
+      "id": "E-QB-002",
+      "kind": "invalid",
+      "check": "schema",
+      "target": "examples/bad-01.json",
+      "expect": "fail",
+      "note": "card_id 非法、type=single_choice、status=pending、缺 answer、选项只有 1 条、解析为空"
+    },
+    {
+      "id": "E-QB-003",
+      "kind": "valid",
+      "check": "manual",
+      "expect": "manual",
+      "note": "P1 待补：答案与解析是否学科正确，需人工复核或接入学科评测，确定性规则判不了"
+    }
+  ]
+}

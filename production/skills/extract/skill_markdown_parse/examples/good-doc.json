@@ -1,0 +1,81 @@
+{
+  "source_id": "SRC-TXT-0001",
+  "engine": "markdown",
+  "blocks": [
+    {
+      "type": "heading",
+      "level": 1,
+      "text": "第二章 增值税",
+      "anchor": {
+        "line": 1
+      }
+    },
+    {
+      "type": "para",
+      "text": "增值税是对境内销售货物、服务等增值额征收的流转税。",
+      "anchor": {
+        "line": 3
+      }
+    },
+    {
+      "type": "heading",
+      "level": 2,
+      "text": "计税方法",
+      "anchor": {
+        "line": 5
+      }
+    },
+    {
+      "type": "table",
+      "rows": [
+        [
+          "方法",
+          "适用"
+        ],
+        [
+          "一般计税",
+          "销项 − 进项"
+        ],
+        [
+          "简易计税",
+          "征收率全额"
+        ]
+      ],
+      "anchor": {
+        "line": 10
+      }
+    },
+    {
+      "type": "diagram",
+      "kind": "flowchart",
+      "nodes": [
+        {
+          "id": "A",
+          "label": "销售额"
+        },
+        {
+          "id": "B",
+          "label": "销项税额"
+        },
+        {
+          "id": "C",
+          "label": "应纳税额"
+        }
+      ],
+      "edges": [
+        {
+          "from": "A",
+          "to": "B"
+        },
+        {
+          "from": "B",
+          "to": "C"
+        }
+      ],
+      "anchor": {
+        "line": 12
+      }
+    }
+  ],
+  "text": "# 第二章 增值税\n\n增值税是对境内销售货物、服务等增值额征收的流转税。\n\n## 计税方法\n\n方法 | 适用\n一般计税 | 销项 − 进项\n简易计税 | 征收率全额\n\n[图] 销售额 → 销项税额 → 应纳税额"
+}

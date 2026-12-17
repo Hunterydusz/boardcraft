@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "projectLicense": "Apache-2.0",
+  "_comment": [
+    "BoardCraft 许可门禁策略。scripts/license-check.ps1 读取本文件。",
+    "rules 从上到下首次匹配，顺序不可随意调整：LGPL 必须排在 GPL 之前，否则 'LGPL-3.0' 会被 GPL 规则误伤。",
+    "新增第三方依赖时：先把包名与真实许可登记到 packageLicenses，再到 NOTICE 第 2 节补一行。"
+  ],
+
+  "rules": [
+    { "pattern": "AGPL", "family": "AGPL", "verdict": "BLOCK" },
+    { "pattern": "SSPL", "family": "SSPL", "verdict": "BLOCK" },
+    { "pattern": "CPAL", "family": "CPAL", "verdict": "BLOCK" },
+    { "pattern": "OSL", "family": "OSL", "verdict": "BLOCK" },
+    { "pattern": "EUPL", "family": "EUPL", "verdict": "WARN" },
+    { "pattern": "LGPL", "family": "LGPL", "verdict": "WARN" },
+    { "pattern": "MPL", "family": "MPL", "verdict": "WARN" },
+    { "pattern": "EPL", "family": "EPL", "verdict": "WARN" },
+    { "pattern": "CDDL", "family": "CDDL", "verdict": "WARN" },
+    { "pattern": "GPL", "family": "GPL", "verdict": "BLOCK" },
+    { "pattern": "Proprietary", "family": "Proprietary", "verdict": "WARN" },
+    { "pattern": "Commercial", "family": "Proprietary", "verdict": "WARN" },
+
+    { "pattern": "Apache", "family": "Apache", "verdict": "ALLOW" },
+    { "pattern": "MIT", "family": "MIT", "verdict": "ALLOW" },
+    { "pattern": "BSD", "family": "BSD", "verdict": "ALLOW" },
+    { "pattern": "ISC", "family": "ISC", "verdict": "ALLOW" },
+    { "pattern": "PSF", "family": "PSF", "verdict": "ALLOW" },
+    { "pattern": "Python Software Foundation", "family": "PSF", "verdict": "ALLOW" },
+    { "pattern": "Unlicense", "family": "Unlicense", "verdict": "ALLOW" },
+    { "pattern": "CC0", "family": "CC0", "verdict": "ALLOW" },
+    { "pattern": "Zlib", "family": "Zlib", "verdict": "ALLOW" },
+    { "pattern": "OFL", "family": "OFL", "verdict": "ALLOW" }
+  ],
+
+  "packageLicenses": {
+    "python-pptx": "MIT",
+    "pypdf": "BSD-3-Clause",
+    "pdfminer-six": "MIT",
+    "markitdown": "MIT",
+    "mammoth": "BSD-2-Clause",
+    "openpyxl": "MIT",
+    "edge-tts": "LGPL-3.0",
+    "pydub": "MIT",
+    "manim": "MIT",
+    "manimpango": "GPL-3.0-or-later",
+    "pycairo": "LGPL-2.1-only OR MPL-1.1",
+    "pillow": "MIT-CMU",
+    "lxml": "BSD-3-Clause",
+    "numpy": "BSD-3-Clause",
+    "pytest": "MIT",
+    "setuptools": "MIT",
+    "openai": "Apache-2.0",
+    "sentence-transformers": "Apache-2.0",
+    "faiss-cpu": "MIT",
+    "pdfplumber": "MIT",
+    "pymupdf": "AGPL-3.0"
+  },
+
+  "externalTools": {
+    "FFmpeg": { "license": "GPL", "mode": "separate-process" },
+    "ffprobe": { "license": "GPL", "mode": "separate-process" },
+    "Blender": { "license": "GPL-2.0-or-later", "mode": "separate-process" },
+    "Rhubarb Lip Sync": { "license": "MIT", "mode": "separate-process" },
+    "Godot": { "license": "MIT", "mode": "separate-process" },
+    "Manim CE": { "license": "MIT", "mode": "separate-process" },
+    "Microsoft Edge": { "license": "Proprietary", "mode": "separate-process" },
+    "ppt-master": { "license": "MIT", "mode": "separate-process" }
+  },
+
+  "forbiddenReferences": [
+    {
+      "id": "llm-wiki-skill",
+      "reason": "该仓库无 LICENSE 文件，许可未明（默认保留所有权利），不得复制/修改/分发。BC-DEC-ORC-001 已定案弃用，改自研 bc-wiki-kit（Apache-2.0）。",
+      "patterns": ["llm-wiki-skill", "llm_wiki_skill", "llmWikiSkill"],
+      "verdict": "BLOCK",
+      "allowPaths": [
+        "scripts/license-policy.json",
+        "scripts/license-check.ps1",
+        "docs/decisions/",
+        "docs/decisions\\"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+bc-game-kit 许可声明（同仓不同许可）
+====================================
+
+Copyright 2026 BoardCraft Contributors
+
+本目录内**代码与资产适用不同条款**。这是有意为之：代码要能被复用与审查，
+美术资产是独占资源。
+
+Apache License 2.0
+------------------
+
+    godot4/     Godot 4 工程（GDScript、场景、验证脚本）
+    blender/    Blender 程序化建模脚本
+    tools/      辅助工具脚本
+
+完整条款见仓库根 `LICENSE` 所引用的 Apache License 2.0 全文
+（`production/LICENSE`），或 http://www.apache.org/licenses/LICENSE-2.0
+
+保留所有权利（All rights reserved）
+-----------------------------------
+
+    exports/    美术资产（panda_teacher.blend / .glb 等）
+    preview/    G5 验证产物与预览图
+
+这些美术与验证资产**不随代码一并授权**。未授予复制、修改、分发、
+二次创作或用于训练的许可。
+
+将来若需放开，另行立条款；预留方向为 CC BY-NC 4.0，**当前尚未启用**。
+
+依据：`docs/decisions/BC-DEC-ORC-008-license-layering.md` §5、§9 第 2、3 项（已定案 2026-12-17）。

@@ -1,0 +1,45 @@
+{
+  "meta": {
+    "title": "收入确认五步法（示例板书）",
+    "source_card_ids": ["CARD-CON-0007"],
+    "source_ids": ["SRC-TXT-0002"],
+    "created": "2026-12-13T10:00:00+08:00",
+    "version": 1
+  },
+  "theme": { "mode": "light", "font": "Microsoft YaHei", "palette": "default" },
+  "slides": [
+    {
+      "slide_id": "SLD-001",
+      "title": "收入确认五步法：从合同到入账",
+      "layout": "list",
+      "speaker_notes": "收入确认分五步走：先认合同，再认义务，然后定价格，把价格摊到各项义务上，最后在履行义务时确认收入。",
+      "pause_after": 1.5,
+      "elements": [
+        { "type": "heading", "text": "五步法主线", "level": 1 },
+        { "type": "bullet", "text": "第一步：识别与客户订立的合同", "level": 1, "highlight": true },
+        { "type": "bullet", "text": "第二步：识别合同中的单项履约义务", "level": 1, "highlight": false },
+        { "type": "bullet", "text": "第三步：确定交易价格", "level": 1, "highlight": false },
+        { "type": "bullet", "text": "第四步：将交易价格分摊至各单项履约义务", "level": 1, "highlight": false },
+        { "type": "bullet", "text": "第五步：履行履约义务时确认收入", "level": 1, "highlight": true }
+      ]
+    },
+    {
+      "slide_id": "SLD-002",
+      "title": "时点确认与时段确认的区分",
+      "layout": "compare-table",
+      "speaker_notes": "多数商品销售在控制权转移那一刻确认，也就是时点确认；建造合同这类在履约过程中陆续确认，属于时段确认。",
+      "elements": [
+        { "type": "heading", "text": "两种确认方式", "level": 2 },
+        {
+          "type": "table",
+          "columns": ["确认方式", "判断要点", "典型场景"],
+          "rows": [
+            ["时点确认", "控制权在某一时点转移", "普通商品销售"],
+            ["时段确认", "履约过程中持续转移控制权", "建造合同、长期服务"]
+          ]
+        },
+        { "type": "callout", "text": "先判断是不是时段，再落到时点，不要一上来就找时点", "tone": "warn" }
+      ]
+    }
+  ]
+}

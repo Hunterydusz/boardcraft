@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boardcraft"
+version = "0.4.0"
+description = "BoardCraft：教材 → 知识卡片 → 板书 → 配音字幕 → PPTX/MP4 的单机课件生产线"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "杜璞" }]
+keywords = ["cpa", "courseware", "knowledge-base", "pptx", "manim"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: Microsoft :: Windows",
+  "Topic :: Education",
+]
+
+# 核心流水线（落库 / 卡片 / 板书 / 检索 / 出片编排）只依赖这两个第三方包
+dependencies = [
+  "python-pptx>=1.0",
+  "pypdf>=4.0",
+]
+
+[project.optional-dependencies]
+# 文档转 Markdown（parse_raw --engine auto/markitdown）
+parse = ["markitdown[all]>=0.1.0"]
+# 配音（tts_voice / tts_calibrate）；注意 edge-tts 为 LGPL-3.0，见 NOTICE
+tts = ["edge-tts>=7.0"]
+# 可选视频骨架（manim_render，非默认视觉线）
+render = ["manim>=0.22"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+bc = "bc_bootstrap:main"
+
+[project.urls]
+Documentation = "docs/README.md"
+
+# 只装一个引导模块：业务脚本留在 scripts/ 里平铺，由 bc_bootstrap 注入 sys.path，
+# 不搬动目录结构（搬动会破坏 AGENTS.md §9.2「公共底座串行改」的既有约定）。
+[tool.setuptools]
+py-modules = ["bc_bootstrap"]
+include-package-data = false

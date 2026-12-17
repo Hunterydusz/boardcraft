@@ -1,0 +1,26 @@
+# Local historical backups — never publish or package
+.backup/
+
+# Blender automatic backup files
+*.blend1
+
+# Godot 4 编辑器缓存与导入产物（可由 --import 重建）
+bc-game-kit/godot4/.godot/
+bc-game-kit/godot4/**/*.uid
+
+
+# G5 检查的临时日志
+bc-game-kit/godot4/_g5*.log*
+bc-game-kit/godot4/_run.log*
+
+# Python 本地环境与缓存（Kit / Agent 开发）
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 口型样片的中间帧序列（14 MB 量级，可由 make_lip_sample.ps1 重建）
+bc-game-kit/preview/lipframes/
+bc-game-kit/godot4/_lipsample.log*

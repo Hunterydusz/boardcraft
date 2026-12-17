@@ -1,0 +1,57 @@
+# gate.ps1 — BoardCraft.Agent 编排层统一门禁入口（AG1–AG5）
+# AG1 agents 命名/台账一致性（T007）
+# AG2 资产分层与重叠（BC-DEC-ORC-005）
+# AG3 公开边界（BC-DEC-ORC-008 / .publicignore）
+# AG4 agents 门禁自测
+# AG5 各已交付技能包 gate（T208 lint / T801 kp）
+# 用法：pwsh -File scripts\gate.ps1 [-SkipSkillGates]
+param([switch]$SkipSkillGates)
+
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path $PSScriptRoot -Parent
+$failed = @()
+
+Write-Host '=== [AG1] agents 命名四同与台账一致性 ===' -ForegroundColor Cyan
+& pwsh -NoProfile -File (Join-Path $PSScriptRoot 'check-agents-consistency.ps1')
+if ($LASTEXITCODE -ne 0) { $failed += 'check-agents-consistency' }
+
+Write-Host ''
+Write-Host '=== [AG2] 资产分层与重叠（BC-DEC-ORC-005）===' -ForegroundColor Cyan
+& python (Join-Path $PSScriptRoot 'inventory-assets.py')
+if ($LASTEXITCODE -ne 0) { $failed += 'inventory-assets' }
+
+Write-Host ''
+Write-Host '=== [AG3] 公开边界（.publicignore，BC-DEC-ORC-008）===' -ForegroundColor Cyan
+# fail-closed：任何未登记文件都会让这一段失败，避免新文件被默认公开
+& python (Join-Path $PSScriptRoot 'check-public-boundary.py')
+if ($LASTEXITCODE -ne 0) { $failed += 'check-public-boundary' }
+
+Write-Host ''
+Write-Host '=== [AG4] agents 门禁自测（1 正 4 负） ===' -ForegroundColor Cyan
+& pwsh -NoProfile -File (Join-Path $PSScriptRoot 'test-check-agents.ps1')
+if ($LASTEXITCODE -ne 0) { $failed += 'test-check-agents' }
+
+if (-not $SkipSkillGates) {
+    Write-Host ''
+    Write-Host '=== [AG5] 技能包 gate ===' -ForegroundColor Cyan
+    # 自动发现：skills/<pkg>/tasks.ps1 且未被显式排除的都跑，避免新包漏挂门禁
+    $skip = @('bc-game-kit')
+    $pkgs = Get-ChildItem -LiteralPath (Join-Path $repo 'skills') -Directory |
+        Where-Object { -not $_.Name.StartsWith('_') -and $skip -notcontains $_.Name } |
+        Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'tasks.ps1') } |
+        Sort-Object Name
+    if (-not $pkgs) { Write-Host '  （无可跑的技能包 gate）' -ForegroundColor Yellow }
+    foreach ($pkg in $pkgs) {
+        Write-Host "--- $($pkg.Name) ---" -ForegroundColor DarkCyan
+        & pwsh -NoProfile -File (Join-Path $pkg.FullName 'tasks.ps1') gate
+        if ($LASTEXITCODE -ne 0) { $failed += $pkg.Name }
+    }
+}
+
+Write-Host ''
+if ($failed.Count -gt 0) {
+    Write-Host ("门禁 FAIL：{0}" -f ($failed -join ', ')) -ForegroundColor Red
+    exit 1
+}
+Write-Host '门禁 PASS：全部通过' -ForegroundColor Green
+exit 0

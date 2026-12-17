@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "board_id": "board-acc-01-bad-kp",
+  "subject": "acc",
+  "kp_ids": [],
+  "frames": [
+    { "frame_id": "f-001", "order": 1, "title": "无考点的板书", "elements": [ { "kind": "text", "text": "占位" } ] }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0.0",
+  "kp_id": "kp-acc-01-02",
+  "subject": "acc",
+  "title": "fixture 第二考点",
+  "level": 2,
+  "prereq": [
+    "kp-acc-01-01"
+  ],
+  "types": [
+    "single_choice",
+    "judgment"
+  ],
+  "def": "【待校】fixture 定义：fixture 第二考点。用于门禁自测，不是真实考点内容。",
+  "formulas": [],
+  "common_errors": [],
+  "source_refs": [
+    {
+      "doc": "CPA《会计》教材·第一章",
+      "clause": "第一节",
+      "edition": "待核",
+      "verified": false
+    }
+  ],
+  "render_hints": {
+    "layout": "table",
+    "needs_animation": false
+  },
+  "golden_set_id": null,
+  "status": "draft",
+  "rev": 1,
+  "reviewer": null,
+  "notes": "fixture：T801 门禁自测"
+}

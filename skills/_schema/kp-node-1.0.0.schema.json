@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boardcraft.local/schema/kp-node-1.0.0.json",
+  "title": "BoardCraft 考点本体（KpNode）",
+  "description": "BC-KML-001 §4.2 的机器可校验版本。一个文件一个考点，文件名为 <kp_id>.json，存放于 data/kpo/<subject>/。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "kp_id",
+    "subject",
+    "title",
+    "level",
+    "prereq",
+    "types",
+    "def",
+    "formulas",
+    "common_errors",
+    "source_refs",
+    "render_hints",
+    "golden_set_id",
+    "status",
+    "rev"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0",
+      "description": "本体 schema 版本；升版须同步 skills/_schema/ 目录名与 kp-mcp 实现"
+    },
+    "kp_id": {
+      "type": "string",
+      "pattern": "^kp-(acc|aud|fm|eco|tax|str)-[0-9]{2}-[0-9]{2}$",
+      "description": "kp-<subject>-<chapter 两位>-<seq 两位>；科目短码发布后不得更改"
+    },
+    "subject": {
+      "enum": ["acc", "aud", "fm", "eco", "tax", "str"],
+      "description": "科目短码；必须与 kp_id 第二段一致（由 kp-mcp 校验，见 KP-06）"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 60
+    },
+    "level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4,
+      "description": "粒度层级：1 章级概览 / 2 节级考点 / 3 子考点 / 4 例题级"
+    },
+    "prereq": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^kp-(acc|aud|fm|eco|tax|str)-[0-9]{2}-[0-9]{2}$" },
+      "uniqueItems": true,
+      "description": "前置考点；只能同科，且不得成环（KP-01）"
+    },
+    "types": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": ["single_choice", "multiple_choice", "calculation", "judgment", "short_answer", "comprehensive"]
+      }
+    },
+    "def": {
+      "type": "string",
+      "minLength": 2,
+      "description": "考点定义。必须可核对到条文；draft 期以【待校】开头，禁止伪装成已核过的正式表述"
+    },
+    "formulas": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[a-z]{2,3}-[a-z0-9]+(-[a-z0-9]+)*$" },
+      "description": "引用 data/formulas/registry.json 的 formula_id，禁止内联公式字符串；无公式写空数组"
+    },
+    "common_errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "desc", "weight"],
+        "properties": {
+          "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{2,31}$" },
+          "desc": { "type": "string", "minLength": 4 },
+          "weight": {
+            "type": ["number", "null"],
+            "minimum": 0,
+            "maximum": 1,
+            "description": "错因占比；无统计时必须为 null，不得填 0"
+          }
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["doc", "clause", "edition", "verified"],
+        "properties": {
+          "doc": { "type": "string", "minLength": 2 },
+          "clause": { "type": "string", "minLength": 1 },
+          "edition": { "type": "string", "minLength": 1, "description": "版次/年份；未核实写「待核」" },
+          "verified": { "type": "boolean", "description": "是否人工对照原文核过" }
+        }
+      }
+    },
+    "render_hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["layout"],
+      "properties": {
+        "layout": {
+          "enum": ["one_axis_six_col", "table", "formula_block", "flow", "none"],
+          "description": "板书版式提示，交给渲染层；不属于内容事实"
+        },
+        "needs_animation": { "type": "boolean", "default": false }
+      }
+    },
+    "golden_set_id": {
+      "type": ["string", "null"],
+      "pattern": "^gs-(acc|aud|fm|eco|tax|str)-[0-9]{2}-[0-9]{2}-v[0-9]+$",
+      "description": "对应 data/goldenset/ 的评测集；未建时为 null"
+    },
+    "status": {
+      "enum": ["draft", "reviewed", "frozen"],
+      "description": "draft 可自由改；reviewed 需 source_refs 已核；frozen 后改动须升 rev"
+    },
+    "rev": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "本考点修订号；kp_id 不变，rev 递增"
+    },
+    "reviewer": {
+      "type": ["string", "null"],
+      "description": "人工校对责任人；reviewed 起必填"
+    },
+    "notes": {
+      "type": ["string", "null"],
+      "description": "备注；占位期写清待办（如「待 T802 校对」）"
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "KP-03：非 draft 状态必须有已核实来源",
+      "if": { "properties": { "status": { "enum": ["reviewed", "frozen"] } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "source_refs": { "minItems": 1 },
+          "reviewer": { "type": "string", "minLength": 1 }
+        },
+        "required": ["reviewer"]
+      }
+    },
+    {
+      "$comment": "KP-03b：来源必须 verified=true 才能进 reviewed",
+      "if": { "properties": { "status": { "enum": ["reviewed", "frozen"] } }, "required": ["status"] },
+      "then": {
+        "properties": {
+          "source_refs": { "items": { "properties": { "verified": { "const": true } } } }
+        }
+      }
+    },
+    {
+      "$comment": "frozen 必须有 golden set",
+      "if": { "properties": { "status": { "const": "frozen" } }, "required": ["status"] },
+      "then": { "properties": { "golden_set_id": { "type": "string" } } }
+    },
+    {
+      "$comment": "KP-02：声明了计算题就必须挂公式",
+      "if": { "properties": { "types": { "contains": { "const": "calculation" } } }, "required": ["types"] },
+      "then": { "properties": { "formulas": { "minItems": 1 } } }
+    }
+  ],
+  "examples": [
+    {
+      "schema_version": "1.0.0",
+      "kp_id": "kp-acc-01-02",
+      "subject": "acc",
+      "title": "会计基本假设与会计基础",
+      "level": 2,
+      "prereq": ["kp-acc-01-01"],
+      "types": ["single_choice", "judgment"],
+      "def": "【待校】会计基本假设包括会计主体、持续经营、会计分期、货币计量；会计基础分为权责发生制与收付实现制。",
+      "formulas": [],
+      "common_errors": [],
+      "source_refs": [
+        { "doc": "CPA《会计》教材·第一章 总论", "clause": "第二节", "edition": "待核", "verified": false }
+      ],
+      "render_hints": { "layout": "table", "needs_animation": false },
+      "golden_set_id": null,
+      "status": "draft",
+      "rev": 1,
+      "reviewer": null,
+      "notes": "占位：待 T802 人工校对"
+    }
+  ]
+}

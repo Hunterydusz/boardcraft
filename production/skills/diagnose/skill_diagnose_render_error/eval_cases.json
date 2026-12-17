@@ -1,0 +1,29 @@
+{
+  "skill_id": "skill_diagnose_render_error",
+  "version": "0.2.0",
+  "cases": [
+    {
+      "id": "E-DG-001",
+      "kind": "valid",
+      "check": "schema",
+      "target": "examples/good-01.json",
+      "expect": "pass",
+      "note": "stage=render、missing 命中 RENDER_DEPS、blocked=true、修复步骤可执行"
+    },
+    {
+      "id": "E-DG-002",
+      "kind": "invalid",
+      "check": "schema",
+      "target": "examples/bad-01.json",
+      "expect": "fail",
+      "note": "stage=unknown、missing 含非探测依赖、fix_steps 为空、blocked 不是布尔值"
+    },
+    {
+      "id": "E-DG-003",
+      "kind": "valid",
+      "check": "manual",
+      "expect": "manual",
+      "note": "P1 待补：根因是否命中真实故障点，需用历史故障样本回归，确定性规则判不了"
+    }
+  ]
+}

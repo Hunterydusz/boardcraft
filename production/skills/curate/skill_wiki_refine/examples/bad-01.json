@@ -1,0 +1,8 @@
+{
+  "action": "merge",
+  "target_path": "cards/concepts/CARD-CON-0004.md",
+  "rationale": "直接把两张卡合成一张，省事。",
+  "evidence": [],
+  "confidence": "very-high",
+  "auto_apply": true
+}

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boardcraft.local/skills/compose/skill_board_export_pptx/schema.json",
+  "title": "PPTX 导出登记（板书 → 原生 PPTX 的溯源记录）",
+  "description": "board_pptx 每次导出都会在 pptx 旁写一份 <name>.pptx.json，字段必须符合本契约；画布常量与 scripts/board_pptx.py 保持一致。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "board", "board_sha256", "pptx", "pptx_sha256", "canvas", "slides", "generated"],
+  "properties": {
+    "schema": { "type": "string", "const": "boardcraft-pptx-export/v1" },
+    "board": {
+      "type": "string",
+      "minLength": 4,
+      "description": "来源板书 JSON 的仓库相对路径，供回指溯源"
+    },
+    "board_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "导出时板书 JSON 的 SHA-256；与当前板书不符即说明板书已改、产物过期"
+    },
+    "pptx": { "type": "string", "minLength": 5, "pattern": "\\.pptx$" },
+    "pptx_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "产物 PPTX 的 SHA-256；与磁盘文件不符即说明产物被改动或替换"
+    },
+    "pptx_bytes": { "type": "integer", "minimum": 1 },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "const": 1280 },
+        "height": { "type": "integer", "const": 720 }
+      }
+    },
+    "slides": { "type": "integer" },
+    "warnings": { "type": "array" },
+    "generated": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

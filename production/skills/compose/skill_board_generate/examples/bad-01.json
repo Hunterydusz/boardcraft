@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "title": "反例：多处违反 SlideMaster 契约",
+    "source_card_ids": ["CARD-XXX-9999"],
+    "created": "2026-12-13"
+  },
+  "slides": [
+    {
+      "slide_id": "S1",
+      "title": "TODO 待补",
+      "layout": "grid",
+      "elements": [
+        { "type": "heading", "text": "缺少 level 字段" },
+        { "type": "image", "src": "raw/assets/pic.png" },
+        { "type": "bullet", "text": "", "level": 1 },
+        {
+          "type": "table",
+          "columns": ["只有一列"],
+          "rows": [["第一行"], ["第二行"]]
+        },
+        { "type": "callout", "text": "非法 tone", "tone": "danger" },
+        { "type": "bullet", "text": "要点一", "level": 1 },
+        { "type": "bullet", "text": "要点二", "level": 1 },
+        { "type": "bullet", "text": "要点三", "level": 1 },
+        { "type": "bullet", "text": "要点四", "level": 1 },
+        { "type": "bullet", "text": "要点五", "level": 1 },
+        { "type": "bullet", "text": "要点六", "level": 1 }
+      ]
+    }
+  ]
+}

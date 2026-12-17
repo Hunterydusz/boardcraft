@@ -1,0 +1,41 @@
+{
+  "skill_id": "skill_question_bank_build",
+  "name": "题库题卡生成",
+  "category": "extract",
+  "version": "0.2.0",
+  "status": "active",
+  "owner": "项目负责人（教师）",
+  "stage": "② 卡片派生（题库通道）",
+  "purpose": "把题库 JSON / 题库文件转成题卡：题干、选项、答案、解析齐全，状态一律 draft，可追溯到题库来源，便于后续人工复核与变式挂接。",
+  "entrypoint": {
+    "module": "scripts/question_bank_import.py",
+    "cli": "boardcraft card-gen（题库通道）",
+    "function": "QuestionBankImporter.run"
+  },
+  "inputs": [
+    { "name": "bank_json", "required": true, "desc": "题库 JSON（chapter 聚合或单题）" },
+    { "name": "source_id", "required": true, "desc": "题库来源物料编号，须已登记" },
+    { "name": "answer_key", "required": true, "desc": "答案与解析原文；缺失即拒绝生成，不猜" }
+  ],
+  "outputs": [
+    { "name": "question_card", "path": "cards/questions/CARD-QES-*.md", "schema": "schema.json", "desc": "题卡：frontmatter + 题干 / 选项 / 答案 / 解析" }
+  ],
+  "forbidden": [
+    "在答案缺失时自行推算或编造答案",
+    "把 AI 生成的题卡直接标为 stable",
+    "把题干 / 解析写进服务端或 manifest 之外的明文渠道",
+    "同一母题重复生成多张等价题卡"
+  ],
+  "eval": {
+    "cases": "eval_cases.json",
+    "metrics": [
+      { "id": "format_compliance", "desc": "题卡字段齐全、type=question、status=draft", "source": "scripts/skill_check.py --run-eval" },
+      { "id": "answer_consistency", "desc": "答案与解析指向同一结论", "source": "人工复核 / RAQ（P1 自动化）" },
+      { "id": "traceability", "desc": "题卡可回指题库来源与题目原编号", "source": "wiki_index_sync.py --lint" }
+    ],
+    "gate": "python scripts/skill_check.py --run-eval 退出码 0；题卡默认 draft，stable 需人工晋升"
+  },
+  "deps": ["question_bank_import", "common"],
+  "created": "2026-12-13",
+  "updated": "2026-12-13"
+}

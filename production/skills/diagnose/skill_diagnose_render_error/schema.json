@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boardcraft.local/skills/skill_diagnose_render_error/schema.json",
+  "title": "渲染异常诊断",
+  "description": "诊断对象结构；stage 与 missing 的枚举必须与 deps.py 的三组依赖一致，由 skill_check.py 比对。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stage", "symptom", "root_cause", "fix_steps", "blocked"],
+  "properties": {
+    "stage": {
+      "type": "string",
+      "enum": ["render", "audio", "compose"]
+    },
+    "symptom": { "type": "string", "minLength": 4 },
+    "missing": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": ["manim", "ffmpeg", "ffprobe", "edge_tts", "pydub"]
+      }
+    },
+    "root_cause": { "type": "string", "minLength": 4 },
+    "fix_steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 4 }
+    },
+    "blocked": { "type": "boolean" },
+    "pipeline": { "type": "string" }
+  }
+}

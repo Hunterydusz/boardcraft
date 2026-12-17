@@ -1,0 +1,20 @@
+{
+  "action": "contradiction",
+  "target_path": "wiki/contradictions/vat-general-rate-version-diff.md",
+  "rationale": "两份来源对增值税一般纳税人适用税率给出不同档位，疑为准则版本差异，需建差异页标注生效时间，不合并结论。",
+  "evidence": [
+    {
+      "path": "cards/concepts/CARD-CON-0004-税法-税率.md",
+      "source_id": "SRC-TXT-0002",
+      "card_id": "CARD-CON-0004",
+      "quote": "一般纳税人销售货物适用 13% 税率"
+    },
+    {
+      "path": "parsed/textbooks/SRC-TXT-0003.txt",
+      "source_id": "SRC-TXT-0003",
+      "quote": "销售货物或者提供加工、修理修配劳务，税率为 17%"
+    }
+  ],
+  "confidence": "high",
+  "auto_apply": false
+}

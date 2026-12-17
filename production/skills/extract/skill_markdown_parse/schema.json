@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boardcraft.local/skills/extract/skill_markdown_parse/schema.json",
+  "title": "parsed 文档 IR 契约（二进制物料解析产物）",
+  "description": "parse_raw 写出的 parsed/<分类>/<SRC-*.doc.json 必须符合本契约；blocks 结构由 scripts/ir.py 定义，engine 取值由 parsers.py 的真实后端决定。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_id", "engine", "blocks", "text"],
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^SRC-[A-Z]{3}-\\d{4}$",
+      "description": "回指的来源编号，必须已在 source-manifest.json 登记"
+    },
+    "engine": {
+      "type": "string",
+      "enum": [
+        "markitdown",
+        "python-pptx",
+        "pypdf",
+        "pymupdf",
+        "pdfplumber",
+        "python-docx",
+        "openpyxl",
+        "markdown",
+        "text",
+        "mermaid"
+      ],
+      "description": "实际执行解析的后端；回退时要如实记录（如 markitdown 超限回退 pypdf 则记 pypdf）"
+    },
+    "blocks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["heading", "para", "table", "code", "diagram"]
+          },
+          "level": { "type": "integer" },
+          "text": { "type": "string" },
+          "rows": { "type": "array" },
+          "lang": { "type": "string" },
+          "kind": { "type": "string" },
+          "nodes": { "type": "array" },
+          "edges": { "type": "array" },
+          "anchor": { "type": "object" }
+        }
+      }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "description": "兼容旧消费方的纯文本渲染（parsed/*.txt 的内容来源）"
+    }
+  }
+}

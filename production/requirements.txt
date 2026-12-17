@@ -1,0 +1,20 @@
+# 核心流水线仅依赖 Python 3.10+ 标准库，无需强制安装第三方包。
+
+# 二进制解析（PPTX 已用 python-pptx；PDF 用 pypdf，纯 Python）
+python-pptx>=1.0
+pypdf>=4.0
+# PDF 可选后端：二选一即可
+# pymupdf>=1.24
+# pdfplumber>=0.11
+
+# 可选：若不用标准库 urllib，也可使用官方 SDK（客户端已按 OpenAI 兼容协议实现，非必需）
+# openai>=1.0
+
+# 可选：本地稠密向量 / rerank（配置本地 embedding 时再装）
+# sentence-transformers>=2.7
+# faiss-cpu>=1.9
+# numpy>=1.26
+
+# 可选：Manim 视频渲染（manim_render.py 生成骨架；出片前安装，另需系统 ffmpeg）
+# 本机已验证 manim 0.22.1 + manimpango + pycairo；
+# manim>=0.22

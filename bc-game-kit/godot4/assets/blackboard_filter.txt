@@ -1,0 +1,7 @@
+[0:v]drawbox=x=0:y=0:w=iw:h=ih:color=0x1E2B24:t=fill,
+drawtext=fontfile='C\:/Windows/Fonts/msyh.ttc':text='第一章 货币时间价值':fontcolor=0xF2F0E6:fontsize=46:x=64:y=56,
+drawtext=fontfile='C\:/Windows/Fonts/msyh.ttc':text='FV = PV x (1 + r)^n':fontcolor=0xF2F0E6:fontsize=40:x=64:y=140,
+drawtext=fontfile='C\:/Windows/Fonts/msyh.ttc':text='第 %{eif\:t\:d} 秒':fontcolor=0xFFE08A:fontsize=120:x=(w-tw)/2:y=(h-th)/2,
+drawtext=fontfile='C\:/Windows/Fonts/msyh.ttc':text='BoardCraft 课堂视频验证':fontcolor=0x9FBFAC:fontsize=28:x=64:y=h-70[bg];
+[1:v]format=rgba,colorchannelmixer=aa=0.55[bar];
+[bg][bar]overlay=x='64+(W-320-128)*t/5':y=H-48:eval=frame

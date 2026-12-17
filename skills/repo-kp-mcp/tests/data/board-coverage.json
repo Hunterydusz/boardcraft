@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "board_id": "board-fixture-coverage",
+  "subject": "acc",
+  "kp_ids": ["kp-acc-01-01", "kp-acc-01-02"],
+  "assets": [],
+  "frames": [
+    {
+      "frame_id": "f-001",
+      "order": 1,
+      "title": "覆盖核算用板书",
+      "elements": [
+        { "kind": "text", "text": "fixture：两个考点、两个数字，一个带 calc" },
+        { "kind": "formula", "text": "a = 1 + 1 = 2", "value": 2,
+          "calc": { "formula_id": "acc-fixture", "trace_id": "trace-fixture-000000-000000",
+                    "steps": [ { "expr": "1 + 1", "result": 2 } ] } },
+        { "kind": "formula", "text": "b = 3", "value": 3 }
+      ]
+    }
+  ]
+}

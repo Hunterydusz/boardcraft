@@ -1,0 +1,43 @@
+{
+  "skill_id": "skill_board_generate",
+  "name": "板书 JSON 生成",
+  "category": "compose",
+  "version": "0.2.0",
+  "status": "active",
+  "owner": "项目负责人（教师）",
+  "stage": "④ 板书生成",
+  "purpose": "把已登记的卡片内容，按 SlideMaster 结构契约生成可直接渲染的板书 JSON：内容只来自命中卡片，样式只引用 SlideMaster。",
+  "entrypoint": {
+    "module": "scripts/board_gen.py",
+    "cli": "boardcraft board --card CARD-TOP-0012",
+    "function": "build_board"
+  },
+  "inputs": [
+    { "name": "card_id", "required": true, "desc": "已在 card-manifest.json 登记的教学卡片编号" },
+    { "name": "topic", "required": false, "desc": "跨卡合并主题；与 card_id 二选一" },
+    { "name": "slide_master", "required": true, "desc": "templates/slide-master.md 的板书结构契约" },
+    { "name": "entity_params", "required": false, "desc": "税率等硬参数的已登记取值，供一致性比对" }
+  ],
+  "outputs": [
+    { "name": "board_json", "path": "boards/*.json", "schema": "schema.json", "desc": "含 meta 与 slides 的板书结构，WPF 预览与 Manim 渲染共用" }
+  ],
+  "forbidden": [
+    "引入未在卡片 / 实体中登记的新准则结论或税率",
+    "修改 SlideMaster 底层定义或布局白名单",
+    "改写 raw/ 原始材料或自动把卡片升为 stable",
+    "用缩小字号的方式把超出内容硬塞进单板"
+  ],
+  "eval": {
+    "cases": "eval_cases.json",
+    "metrics": [
+      { "id": "format_compliance", "desc": "输出通过 schema.json 与 SlideMaster 结构校验", "source": "scripts/skill_check.py --run-eval" },
+      { "id": "board_lint_clean", "desc": "board_gen.lint_board 报 0 个 [ERROR]", "source": "board_gen.lint_board" },
+      { "id": "param_consistency", "desc": "板内税率等硬参数与 entity-manifest 登记一致", "source": "board_gen.lint_board 的实体比对分支" },
+      { "id": "traceability", "desc": "meta.source_card_ids / source_ids 全部可回指清单", "source": "card-manifest.json / source-manifest.json" }
+    ],
+    "gate": "python scripts/skill_check.py --run-eval 退出码 0；且真实板书过 board_gen.lint_board 无 ERROR"
+  },
+  "deps": ["board_gen", "common"],
+  "created": "2026-12-13",
+  "updated": "2026-12-13"
+}

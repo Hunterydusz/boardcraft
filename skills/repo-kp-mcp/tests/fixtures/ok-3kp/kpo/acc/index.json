@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0.0",
+  "subject": "acc",
+  "chapters": [
+    {
+      "chapter": 1,
+      "title": "fixture 章",
+      "kp_ids": [
+        "kp-acc-01-01",
+        "kp-acc-01-02",
+        "kp-acc-01-03"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "kp-acc-01-01",
+      "to": "kp-acc-01-02"
+    },
+    {
+      "from": "kp-acc-01-02",
+      "to": "kp-acc-01-03"
+    }
+  ]
+}

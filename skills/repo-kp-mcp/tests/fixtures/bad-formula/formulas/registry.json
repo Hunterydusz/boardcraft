@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "formulas": [
+    {
+      "schema_version": "1.0.0",
+      "formula_id": "acc-something-else",
+      "kp_ids": [
+        "kp-acc-01-01"
+      ],
+      "expr": "1 + 1",
+      "inputs": {},
+      "citation": "fixture"
+    }
+  ]
+}

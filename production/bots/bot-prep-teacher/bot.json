@@ -1,0 +1,31 @@
+{
+  "bot_id": "bot-prep-teacher",
+  "name": "备课助手",
+  "version": "0.1.0",
+  "status": "active",
+  "role": "把教材与题库转成可上课的卡片与板书初稿；内容正确性由教师审核，Bot 只交付待审草稿。",
+  "channel": ["dsh", "wpf"],
+  "skills": [
+    "skill_markdown_parse",
+    "skill_textbook_extract",
+    "skill_question_bank_build",
+    "skill_board_generate"
+  ],
+  "skill_categories": ["extract", "compose"],
+  "cli_allow": ["ingest", "parse", "card-gen", "entity", "index", "search", "board"],
+  "knowledge_scope": ["cards", "wiki", "boards"],
+  "forbidden": [
+    "不得直写 raw/ 原始归档：入库只能走 inbox/ + wiki_ingest",
+    "不得绕过三级审核，也不得代替教师判定内容正确",
+    "不得自动把卡片升为 stable（只能人工 review_cards.py --promote）",
+    "不得修改 SlideMaster 定义、布局白名单与 CLI 契约",
+    "不得把未命中卡片的准则结论写进板书"
+  ],
+  "gates": [
+    "python scripts/skill_check.py --run-eval 退出码 0",
+    "python scripts/wiki_index_sync.py --lint 0 ERROR",
+    "python scripts/board_gen.py 产出的板书过 lint_board 0 ERROR"
+  ],
+  "created": "2026-12-13",
+  "updated": "2026-12-13"
+}

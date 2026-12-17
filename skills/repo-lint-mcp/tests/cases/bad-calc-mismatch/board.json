@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "board_id": "board-acc-01-mismatch",
+  "subject": "acc",
+  "kp_ids": ["kp-acc-02-01"],
+  "frames": [
+    {
+      "frame_id": "f-001",
+      "order": 1,
+      "title": "推导与结论不一致",
+      "elements": [
+        { "kind": "formula", "text": "跌价准备 = 120,000 − 112,000 = 8,000", "value": 8000,
+          "calc": { "formula_id": "acc-inventory-nrv", "trace_id": "trace-20261217-101500-a1b2c3", "step_index": 1,
+                    "steps": [ { "expr": "120000 - 112000", "result": 9000 } ] } }
+      ]
+    }
+  ]
+}

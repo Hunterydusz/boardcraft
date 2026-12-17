@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0.0",
+  "name": "repo-kp-mcp",
+  "display_name": "考点本体",
+  "description": "读写考点本体（KPO）：章节树查询、单考点读取、考点覆盖核算，并机械执行 KP-01–KP-08 入库校验。数据在 BoardCraft.Agent/data/kpo，只由本仓写，V4 与二期 L6 只读",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": "BoardCraft Orchestrator",
+  "namespace": "boardcraft.knowledge",
+  "tags": ["knowledge", "kpo", "schema", "validate"],
+  "lifecycle": { "startup": "resident" },
+  "tools": [
+    {
+      "name": "kp_get_tree",
+      "description": "取某科目的章节树（章 → 考点 id 列表），可选带每节点状态，供 L1 决定讲哪些考点、按什么顺序",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": { "type": "string", "enum": ["acc", "aud", "fm", "eco", "tax", "str"] },
+          "include_status": { "type": "boolean", "default": false }
+        },
+        "required": ["subject"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "subject": { "type": "string" },
+          "chapters": { "type": "array" },
+          "stats": { "type": "object" },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["ok"]
+      }
+    },
+    {
+      "name": "kp_get",
+      "description": "按 kp_id 取单个考点节点全字段（含 def / formulas / source_refs / status）",
+      "input_schema": {
+        "type": "object",
+        "properties": { "kp_id": { "type": "string" } },
+        "required": ["kp_id"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "node": { "type": "object" },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["ok"]
+      }
+    },
+    {
+      "name": "kp_coverage",
+      "description": "核算考点覆盖：给定 kp_ids 与可选 board.json，返回缺失考点、状态分布、板书数字带 calc 的比例；KML-G3 的判定依据",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "kp_ids": { "type": "array", "items": { "type": "string" } },
+          "board_json": { "type": "string", "description": "可选：board.json 路径，用于核对板书覆盖与 calc 比例" }
+        },
+        "required": ["kp_ids"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "coverage": { "type": "number" },
+          "missing": { "type": "array" },
+          "by_status": { "type": "object" },
+          "board": { "type": "object" },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["ok"]
+      }
+    },
+    {
+      "name": "kp_validate",
+      "description": "对某科目（或全库）执行 KP-01–KP-08 校验，返回 findings；成环时报出具体环路径",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "subject": { "type": "string", "enum": ["acc", "aud", "fm", "eco", "tax", "str"] }
+        },
+        "required": ["subject"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "findings": { "type": "array" },
+          "stats": { "type": "object" },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["ok"]
+      }
+    }
+  ],
+  "dependencies": {
+    "system": ["python>=3.10"],
+    "packages": [],
+    "other_skills": []
+  },
+  "security": { "network_access": false, "write_scope": "workspace_only" },
+  "checkpoint": { "snapshot_required": true }
+}

@@ -1,0 +1,78 @@
+name: gate
+
+# 推送即跑六道门禁。判定口径与 AGENTS.md §9.2 完全一致：
+# check_all.py 依次跑 lint / tests / skill / bot / rag / license，任一非 0 即整体失败。
+# 这里不另设标准、不调阈值，CI 只是把本地那条命令搬到远端跑。
+# license 门禁依赖 pwsh（windows-latest 自带 PowerShell 7）。
+
+on:
+  push:
+    branches: ["master", "main", "ai/**"]
+  pull_request:
+    branches: ["master", "main"]
+  workflow_dispatch:
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    name: check_all（六道门禁）
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pytest
+
+      - name: 跑六道门禁
+        run: python scripts/check_all.py
+
+      - name: 上传门禁报告
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-reports
+          path: |
+            manifests/rag-eval.json
+            manifests/raq-report.json
+            _build/reports/license-report.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  entrypoint:
+    name: bc 入口可安装可运行
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: 以可编辑模式安装
+        run: python -m pip install -e .
+
+      - name: bc --help 必须能跑通
+        run: bc --help
+
+      - name: 在非工作区目录下必须明确报错（不猜路径）
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "$env:RUNNER_TEMP\notws" | Out-Null
+          Set-Location "$env:RUNNER_TEMP\notws"
+          bc --help 2>&1 | Out-String | Write-Host
+          if ($LASTEXITCODE -ne 2) { throw "期望退出码 2，实际 $LASTEXITCODE" }

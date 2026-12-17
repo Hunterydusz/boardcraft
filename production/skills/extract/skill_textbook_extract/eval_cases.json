@@ -1,0 +1,29 @@
+{
+  "skill_id": "skill_textbook_extract",
+  "version": "0.2.0",
+  "cases": [
+    {
+      "id": "E-TX-001",
+      "kind": "valid",
+      "check": "card_frontmatter",
+      "target": "examples/good-card.md",
+      "expect": "pass",
+      "note": "必填字段齐全、type=concept、status=draft、source_id 形式合法"
+    },
+    {
+      "id": "E-TX-002",
+      "kind": "invalid",
+      "check": "card_frontmatter",
+      "target": "examples/bad-card.md",
+      "expect": "fail",
+      "note": "缺 source_id、type=note、status=pending、card_id 形式非法"
+    },
+    {
+      "id": "E-TX-003",
+      "kind": "valid",
+      "check": "manual",
+      "expect": "manual",
+      "note": "P1 待补：教材要点召回是否完整只能人工对照原文或走 RAQ，确定性规则判不了"
+    }
+  ]
+}

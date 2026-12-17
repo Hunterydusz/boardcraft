@@ -1,0 +1,33 @@
+{
+  "rules_version": "1.0.0",
+  "cases": {
+    "bad-formula": {
+      "ok": false,
+      "codes": [
+        "KP-02c"
+      ],
+      "errors": 1
+    },
+    "cycle": {
+      "ok": false,
+      "codes": [
+        "KP-01"
+      ],
+      "errors": 1
+    },
+    "empty-source": {
+      "ok": false,
+      "codes": [
+        "KP-03",
+        "KP-03c"
+      ],
+      "errors": 2
+    },
+    "ok-3kp": {
+      "ok": true,
+      "codes": [],
+      "errors": 0
+    }
+  },
+  "digest": "2ab7d9e60dc59555e17d80b0d7ab5c88a34ec09ff72f89c03fb30790d891eabd"
+}

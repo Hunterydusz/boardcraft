@@ -1,0 +1,24 @@
+#!/bin/sh
+# 推送前跑一遍门禁：Gitee 不执行 GitHub Actions，本地钩子是「推送即门禁」的兜底。
+# 安装：git config core.hooksPath githooks（一次性）
+# 跳过：git push --no-verify（只在排查时用，不算放行）
+
+set -e
+
+echo "[pre-push] 跑六道门禁：python scripts/check_all.py"
+
+if command -v python >/dev/null 2>&1; then
+    PY=python
+elif command -v python3 >/dev/null 2>&1; then
+    PY=python3
+else
+    echo "[pre-push] 找不到 python，跳过门禁（不等于通过）" >&2
+    exit 0
+fi
+
+if "$PY" scripts/check_all.py; then
+    echo "[pre-push] 门禁通过，继续推送"
+else
+    echo "[pre-push] 门禁未通过，推送已阻断。修复后重跑；仅排查时可用 git push --no-verify" >&2
+    exit 1
+fi

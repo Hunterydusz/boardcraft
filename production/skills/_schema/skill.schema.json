@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://boardcraft.local/skills/_schema/skill.schema.json",
+  "title": "BoardCraft 技能元描述",
+  "description": "skills/{skill_id}/skill.json 的元 schema；由 scripts/skill_check.py 校验。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "skill_id", "name", "category", "version", "status", "owner", "stage",
+    "purpose", "entrypoint", "inputs", "outputs", "forbidden", "eval",
+    "created", "updated"
+  ],
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "pattern": "^skill_[a-z0-9_]+$",
+      "description": "必须与所在目录名一致"
+    },
+    "category": {
+      "type": "string",
+      "enum": ["extract", "compose", "curate", "diagnose"],
+      "description": "必须与父目录名一致：extract 抽取 / compose 编排生成 / curate 知识治理 / diagnose 运维诊断"
+    },
+    "name": { "type": "string", "minLength": 2 },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "semver；必须与 eval_cases.json.version 一致"
+    },
+    "status": { "type": "string", "enum": ["draft", "active", "deprecated"] },
+    "owner": { "type": "string", "minLength": 2 },
+    "stage": { "type": "string", "minLength": 2, "description": "对应流水线阶段，如「④ 板书生成」" },
+    "purpose": { "type": "string", "minLength": 10 },
+    "entrypoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["module"],
+      "properties": {
+        "module": { "type": "string", "pattern": "^scripts/[a-z_]+\\.py$" },
+        "cli": { "type": "string" },
+        "function": { "type": "string" }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "required", "desc"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2 },
+          "required": { "type": "boolean" },
+          "desc": { "type": "string", "minLength": 4 }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "desc"],
+        "properties": {
+          "name": { "type": "string", "minLength": 2 },
+          "path": { "type": "string" },
+          "schema": { "type": "string" },
+          "desc": { "type": "string", "minLength": 4 }
+        }
+      }
+    },
+    "forbidden": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 4 },
+      "description": "硬性禁止项，必须与 AGENTS.md 一致"
+    },
+    "eval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cases", "metrics", "gate"],
+      "properties": {
+        "cases": { "type": "string", "pattern": "^eval_cases\\.json$" },
+        "metrics": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "desc", "source"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+              "desc": { "type": "string", "minLength": 4 },
+              "source": { "type": "string", "minLength": 4 }
+            }
+          }
+        },
+        "gate": { "type": "string", "minLength": 4 }
+      }
+    },
+    "deps": { "type": "array", "items": { "type": "string" } },
+    "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "updated": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  }
+}

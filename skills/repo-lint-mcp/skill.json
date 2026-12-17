@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "name": "repo-lint-mcp",
+  "display_name": "L2 质量门禁",
+  "description": "对 board.json、知识卡片集与配置执行 L0xx–L3xx 结构化校验，是全链路唯一阻断点：ok=false 时上层不得进入 L3/L4",
+  "version": "0.1.0",
+  "license": "Apache-2.0",
+  "author": "BoardCraft Orchestrator",
+  "namespace": "boardcraft.quality",
+  "tags": ["quality", "lint", "gate", "board"],
+  "lifecycle": { "startup": "on-demand", "idle_timeout_seconds": 300 },
+  "tools": [
+    {
+      "name": "lint_run",
+      "description": "对目标执行 lint，返回结构化报告。target 可以是 board.json 文件、包含 board.json 的目录，或卡片集/配置文件",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "target": { "type": "string", "description": "目标绝对路径（文件或目录）" },
+          "trace_id": { "type": "string", "description": "全链路 trace，缺失即拒绝执行（不代生成）" },
+          "rule_level": {
+            "type": "string",
+            "enum": ["all", "L0", "L1", "L2", "L3"],
+            "default": "all",
+            "description": "只跑某一段规则，默认全跑"
+          }
+        },
+        "required": ["target", "trace_id"]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean", "description": "true 表示无阻断级问题，可进入 L3/L4" },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "code": { "type": "string" },
+                "severity": { "type": "string", "enum": ["error", "warning", "info"] },
+                "path": { "type": "string" },
+                "message": { "type": "string" },
+                "hint": { "type": "string" }
+              }
+            }
+          },
+          "stats": { "type": "object" },
+          "rules_version": { "type": "string" },
+          "trace_id": { "type": "string" },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["ok"]
+      }
+    },
+    {
+      "name": "lint_rules_list",
+      "description": "列出规则目录（编号、段位、严重级、适用对象），供 Hermes 判断能力边界、避免盲试",
+      "input_schema": { "type": "object", "properties": {} },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "ok": { "type": "boolean" },
+          "rules_version": { "type": "string" },
+          "rules": { "type": "array" },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["ok"]
+      }
+    }
+  ],
+  "dependencies": {
+    "system": ["python>=3.10"],
+    "packages": [],
+    "other_skills": []
+  },
+  "security": { "network_access": false, "write_scope": "workspace_only" },
+  "checkpoint": { "snapshot_required": true }
+}

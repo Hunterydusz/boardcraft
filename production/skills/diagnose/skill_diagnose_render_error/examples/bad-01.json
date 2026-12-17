@@ -1,0 +1,9 @@
+{
+  "stage": "unknown",
+  "symptom": "跑不出来",
+  "missing": ["python", "显卡驱动"],
+  "root_cause": "环境不行，重装系统试试。",
+  "fix_steps": [],
+  "blocked": "yes",
+  "pipeline": "某个脚本"
+}

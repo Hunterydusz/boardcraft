@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "board_id": "board-acc-01-demo",
+  "subject": "acc",
+  "lesson": { "title": "存货的初始计量", "duration_sec": 600 },
+  "kp_ids": ["kp-acc-02-01"],
+  "assets": [],
+  "frames": [
+    {
+      "frame_id": "f-001",
+      "order": 1,
+      "title": "存货成本构成",
+      "elements": [
+        { "kind": "text", "text": "存货成本 = 采购成本 + 加工成本 + 其他成本" },
+        { "kind": "formula", "text": "采购成本 = 买价 + 相关税费", "value": 120000,
+          "calc": { "formula_id": "acc-inventory-cost", "trace_id": "trace-20261217-101500-a1b2c3", "step_index": 1,
+                    "steps": [ { "expr": "100000 + 20000", "result": 120000 } ] } }
+      ]
+    },
+    {
+      "frame_id": "f-002",
+      "order": 2,
+      "title": "期末计价",
+      "elements": [
+        { "kind": "text", "text": "成本与可变现净值孰低" },
+        { "kind": "formula", "text": "跌价准备 = 成本 − 可变现净值", "value": 8000,
+          "calc": { "formula_id": "acc-inventory-nrv", "trace_id": "trace-20261217-101500-a1b2c3", "step_index": 2,
+                    "steps": [ { "expr": "120000 - 112000", "result": 8000 } ] } }
+      ]
+    }
+  ]
+}

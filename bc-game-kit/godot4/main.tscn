@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/VerifyPlayback.gd" id="1_verify"]
+[ext_resource type="PackedScene" path="res://assets/panda_teacher.glb" id="2_panda"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_verify")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(-0.02, 1.32, 3.3)
+fov = 40.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.610865, -0.436332, 0)
+light_energy = 1.5
+
+[node name="SubViewport" type="SubViewport" parent="."]
+size = Vector2i(1024, 576)
+render_target_update_mode = 4
+transparent_bg = false
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="SubViewport"]
+offset = Vector2(0, 0)
+size = Vector2(1024, 576)
+
+[node name="Blackboard" type="MeshInstance3D" parent="."]
+position = Vector3(0.62, 1.58, -1.45)
+
+[node name="Panda" parent="." instance=ExtResource("2_panda")]
+position = Vector3(-1.02, 0, -0.62)

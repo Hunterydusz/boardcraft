@@ -1,0 +1,33 @@
+name: public-ci
+
+# 公开仓专用的轻量 CI。
+# 刻意不含 production-gate / orchestrator-gate：那两个为"全量私有仓"设计，
+# 依赖 manifests/、raw/、data/ 与 .publicignore，在公开集下必然失败。
+# 这里只跑无论如何都应当成立的两件事：语法能过、校验引擎的逻辑对。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  PYTHONIOENCODING: utf-8
+  PYTHONUTF8: "1"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 语法编译（全部 Python 源码）
+        run: python -m compileall -q production/scripts production/skills skills scripts
+
+      - name: 板书校验引擎单测
+        working-directory: skills/repo-lint-mcp
+        run: python -m unittest discover -s tests -v

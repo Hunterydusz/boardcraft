@@ -1,0 +1,45 @@
+{
+  "skill_id": "skill_board_generate",
+  "version": "0.2.0",
+  "cases": [
+    {
+      "id": "E-BG-001",
+      "kind": "valid",
+      "check": "board_lint",
+      "target": "examples/good-01.json",
+      "expect": "pass",
+      "note": "合规板书：0 ERROR；税率语境无百分比，故也不产生 WARN"
+    },
+    {
+      "id": "E-BG-002",
+      "kind": "valid",
+      "check": "schema",
+      "target": "examples/good-01.json",
+      "expect": "pass",
+      "note": "结构契约：布局白名单、元素类型、slide_id 形式全部命中"
+    },
+    {
+      "id": "E-BG-003",
+      "kind": "invalid",
+      "check": "board_lint",
+      "target": "examples/bad-01.json",
+      "expect": "fail",
+      "note": "非法布局 grid、slide_id 非 SLD-xxx、未知元素类型 image、空要点、占位符 TODO、单列表格、非法 tone、要点超 6 条"
+    },
+    {
+      "id": "E-BG-004",
+      "kind": "invalid",
+      "check": "schema",
+      "target": "examples/bad-01.json",
+      "expect": "fail",
+      "note": "同一反例在 schema 层也必须被拦下"
+    },
+    {
+      "id": "E-BG-005",
+      "kind": "valid",
+      "check": "manual",
+      "expect": "manual",
+      "note": "P1 待补：真实卡片的内容取舍（哪些要点上课件、哪些留白）无法用确定性规则判定，需人工或 RAQ 打分"
+    }
+  ]
+}

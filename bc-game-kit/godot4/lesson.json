@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1.0",
+  "lesson_name": "第一章 货币时间价值",
+  "video_path": "res://assets/blackboard_av.ogv",
+  "audio_path": "res://assets/narration.ogg",
+  "playback": {
+    "video_duration_sec": 5.0,
+    "source_width": 1024,
+    "source_height": 576,
+    "fps": 24,
+    "supersample": 2,
+    "display_width_m": 2.4,
+    "display_height_m": 1.35,
+    "loop": false
+  },
+  "captions": [
+    { "start": 0.0, "end": 1.9, "text": "利率决定今天的钱值多少未来价值" },
+    { "start": 2.0, "end": 3.8, "text": "FV = PV × (1 + r)^n，n 为期数" },
+    { "start": 4.0, "end": 5.0, "text": "期数越多，复利效果越明显" }
+  ],
+  "chapters": [
+    {
+      "time": 0.0,
+      "title": "引入：钱为什么有时间价值",
+      "teacher_anim": "idle",
+      "lip": "res://assets/lip_narration.json",
+      "event": null
+    },
+    {
+      "time": 2.2,
+      "title": "公式：FV = PV × (1 + r)^n",
+      "teacher_anim": "point_board",
+      "lip": [],
+      "event": null
+    },
+    {
+      "time": 4.2,
+      "title": "小结",
+      "teacher_anim": "talk",
+      "lip": [],
+      "event": { "type": "quiz", "id": "q-currency-01" }
+    }
+  ]
+}

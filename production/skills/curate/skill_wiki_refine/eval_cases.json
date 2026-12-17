@@ -1,0 +1,29 @@
+{
+  "skill_id": "skill_wiki_refine",
+  "version": "0.2.0",
+  "cases": [
+    {
+      "id": "E-WR-001",
+      "kind": "valid",
+      "check": "schema",
+      "target": "examples/good-01.json",
+      "expect": "pass",
+      "note": "冲突提案：落点 wiki/contradictions/、两条证据、auto_apply=false"
+    },
+    {
+      "id": "E-WR-002",
+      "kind": "invalid",
+      "check": "schema",
+      "target": "examples/bad-01.json",
+      "expect": "fail",
+      "note": "落点写成 cards/、证据为空、confidence 非法、auto_apply=true（技能不得自动落盘）"
+    },
+    {
+      "id": "E-WR-003",
+      "kind": "valid",
+      "check": "manual",
+      "expect": "manual",
+      "note": "P1 待补：两个来源是否真的冲突，需对照原文与准则版本人工判断"
+    }
+  ]
+}

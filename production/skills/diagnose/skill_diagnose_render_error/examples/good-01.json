@@ -1,0 +1,13 @@
+{
+  "stage": "render",
+  "symptom": "manim_render 退出码 1，stderr 报 ModuleNotFoundError: No module named 'manim'",
+  "missing": ["manim"],
+  "root_cause": "渲染依赖组缺少 manim，属于环境缺口，与板书内容和卡片无关。",
+  "fix_steps": [
+    "安装 manim（需同时具备 manimpango 与 pycairo），装完执行 python -c \"import manim\" 验证不再报模块缺失",
+    "执行 python scripts/boardcraft.py deps，确认渲染组 manim/ffmpeg/ffprobe 三项均为 ✓",
+    "单片重跑：python scripts/render_pipeline.py --card CARD-TOP-0012 --render"
+  ],
+  "blocked": true,
+  "pipeline": "render_pipeline.py"
+}

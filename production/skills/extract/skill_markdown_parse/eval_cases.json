@@ -1,0 +1,29 @@
+{
+  "skill_id": "skill_markdown_parse",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "E-PM-001",
+      "kind": "valid",
+      "check": "schema",
+      "target": "examples/good-doc.json",
+      "expect": "pass",
+      "note": "完整 IR：source_id 合法、engine=markdown、五类块（heading/para/table/diagram）与 text 齐备"
+    },
+    {
+      "id": "E-PM-002",
+      "kind": "invalid",
+      "check": "schema",
+      "target": "examples/bad-doc.json",
+      "expect": "fail",
+      "note": "缺 blocks 与 text，且 engine 为未登记的 mystery-engine"
+    },
+    {
+      "id": "E-PM-003",
+      "kind": "valid",
+      "check": "manual",
+      "expect": "manual",
+      "note": "抽取保真度（数字、条款是否与 raw 原文一致）只能人工抽样对照，确定性规则判不了"
+    }
+  ]
+}

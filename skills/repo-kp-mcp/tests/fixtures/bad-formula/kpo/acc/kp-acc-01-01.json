@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0.0",
+  "kp_id": "kp-acc-01-01",
+  "subject": "acc",
+  "title": "引用未登记公式",
+  "level": 2,
+  "prereq": [],
+  "types": [
+    "calculation"
+  ],
+  "def": "【待校】fixture 定义：引用未登记公式。用于门禁自测，不是真实考点内容。",
+  "formulas": [
+    "acc-not-registered"
+  ],
+  "common_errors": [],
+  "source_refs": [
+    {
+      "doc": "CPA《会计》教材·第一章",
+      "clause": "第一节",
+      "edition": "待核",
+      "verified": false
+    }
+  ],
+  "render_hints": {
+    "layout": "table",
+    "needs_animation": false
+  },
+  "golden_set_id": null,
+  "status": "draft",
+  "rev": 1,
+  "reviewer": null,
+  "notes": "fixture：T801 门禁自测"
+}

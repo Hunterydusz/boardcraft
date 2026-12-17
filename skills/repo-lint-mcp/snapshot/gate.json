@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "cases": {
+    "bad-bare-number": {
+      "ok": false,
+      "codes": [
+        "L201"
+      ]
+    },
+    "bad-calc-mismatch": {
+      "ok": false,
+      "codes": [
+        "L203"
+      ]
+    },
+    "bad-missing-kp": {
+      "ok": false,
+      "codes": [
+        "L102"
+      ]
+    },
+    "bad-second-board": {
+      "ok": false,
+      "codes": [
+        "L210"
+      ]
+    },
+    "ok-board": {
+      "ok": true,
+      "codes": []
+    }
+  },
+  "digest": "1cbf1d3ce592e79be6391091340c26bad38899a46d3fa93179dd7707b979cfbb"
+}

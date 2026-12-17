@@ -1,0 +1,53 @@
+{
+  "skill_id": "skill_markdown_parse",
+  "name": "物料解析与 Markdown 化",
+  "category": "extract",
+  "version": "0.1.0",
+  "status": "active",
+  "owner": "项目负责人（教师）",
+  "stage": "① 收件箱落库（raw → parsed 派生）",
+  "purpose": "把 raw/ 中已登记的 PDF、PPTX、DOCX、XLSX 二进制物料解析成 Markdown 化的纯文本与统一 IR，落到派生缓存 parsed/，供卡片派生与 RAG 复用；markitdown 与内建解析器互为兜底，缺库不阻断流水线。",
+  "entrypoint": {
+    "module": "scripts/parse_raw.py",
+    "cli": "boardcraft parse",
+    "function": "ParsePipeline.run"
+  },
+  "inputs": [
+    { "name": "source_id", "required": false, "desc": "只解析指定来源；缺省遍历 source-manifest.json 全部已登记物料" },
+    { "name": "ext", "required": false, "desc": "只解析指定扩展名：pdf / pptx / docx / xlsx" },
+    { "name": "engine", "required": false, "desc": "解析引擎：auto（内建优先、缺库时 markitdown 兜底）/ builtin / markitdown" },
+    { "name": "force", "required": false, "desc": "忽略缓存重抽；切换引擎后必须带上，否则沿用旧 parsed 缓存" }
+  ],
+  "outputs": [
+    {
+      "name": "parsed_text",
+      "path": "parsed/<分类>/<source_id>.txt",
+      "desc": "纯文本渲染，兼容既有消费方；派生缓存可删除重建"
+    },
+    {
+      "name": "parsed_doc",
+      "path": "parsed/<分类>/<source_id>.doc.json",
+      "schema": "schema.json",
+      "desc": "统一文档 IR（标题 / 段落 / 表格 / 代码 / 图），供卡片派生精确定位"
+    }
+  ],
+  "forbidden": [
+    "改写 raw/ 原始物料：解析只读原文，产物一律落 parsed/",
+    "在来源未登记（source-manifest.json 无记录或哈希不一致）时解析入库",
+    "解析失败就手改 parsed 文本冒充抽取结果，或伪造来源编号",
+    "把 markitdown 回退的产物标成 markitdown 引擎（parse_engine 必须如实记录）"
+  ],
+  "eval": {
+    "cases": "eval_cases.json",
+    "metrics": [
+      { "id": "doc_contract", "desc": "IR 文档含 source_id / engine / blocks / text，块类型在契约枚举内", "source": "scripts/skill_check.py --run-eval" },
+      { "id": "engine_traceable", "desc": "解析引擎名在 parsers.py 真实后端集合内，回退可追溯", "source": "scripts/skill_check.py 漂移校验 + source-manifest.parse_engine" },
+      { "id": "notes_coverage", "desc": "PPTX 备注页（讲稿）是否被保留", "source": "parsed/*.txt 中含 Notes 标记的来源计数" },
+      { "id": "extract_fidelity", "desc": "抽取文本与原文要点是否一致（数字、条款不丢失）", "source": "人工抽样对照 raw 原文（P1 走 RAQ 自动化）" }
+    ],
+    "gate": "python scripts/skill_check.py --run-eval 退出码 0；解析后 wiki_index_sync.py --lint 0 ERROR"
+  },
+  "deps": ["parse_raw", "parsers", "ir", "deps"],
+  "created": "2026-12-14",
+  "updated": "2026-12-14"
+}

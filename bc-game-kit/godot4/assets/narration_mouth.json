@@ -1,0 +1,35 @@
+{
+  "metadata": {
+    "soundFile": "E:\\Workshop\\BoardCraft.Agent\\bc-game-kit\\godot4\\assets\\narration_5s.wav",
+    "duration": 5.00
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.06, "value": "X" },
+    { "start": 0.06, "end": 0.40, "value": "B" },
+    { "start": 0.40, "end": 0.47, "value": "C" },
+    { "start": 0.47, "end": 0.61, "value": "B" },
+    { "start": 0.61, "end": 0.75, "value": "E" },
+    { "start": 0.75, "end": 1.10, "value": "B" },
+    { "start": 1.10, "end": 1.24, "value": "C" },
+    { "start": 1.24, "end": 1.38, "value": "B" },
+    { "start": 1.38, "end": 1.45, "value": "C" },
+    { "start": 1.45, "end": 1.52, "value": "B" },
+    { "start": 1.52, "end": 1.87, "value": "C" },
+    { "start": 1.87, "end": 2.01, "value": "B" },
+    { "start": 2.01, "end": 2.08, "value": "C" },
+    { "start": 2.08, "end": 2.15, "value": "G" },
+    { "start": 2.15, "end": 2.29, "value": "D" },
+    { "start": 2.29, "end": 2.47, "value": "C" },
+    { "start": 2.47, "end": 2.52, "value": "B" },
+    { "start": 2.52, "end": 2.57, "value": "E" },
+    { "start": 2.57, "end": 2.64, "value": "F" },
+    { "start": 2.64, "end": 2.71, "value": "B" },
+    { "start": 2.71, "end": 2.79, "value": "A" },
+    { "start": 2.79, "end": 2.88, "value": "C" },
+    { "start": 2.88, "end": 3.16, "value": "F" },
+    { "start": 3.16, "end": 3.23, "value": "B" },
+    { "start": 3.23, "end": 3.44, "value": "C" },
+    { "start": 3.44, "end": 3.51, "value": "B" },
+    { "start": 3.51, "end": 5.00, "value": "X" }
+  ]
+}

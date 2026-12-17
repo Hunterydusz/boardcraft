@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "board_id": "board-acc-01-bare",
+  "subject": "acc",
+  "kp_ids": ["kp-acc-02-01"],
+  "frames": [
+    {
+      "frame_id": "f-001",
+      "order": 1,
+      "title": "裸数字",
+      "elements": [
+        { "kind": "formula", "text": "递延所得税资产 = 800,000 × 25% = 200,000", "value": 200000 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "meta": {
+    "title": "收入确认五步法（示例）",
+    "source_card_ids": ["CARD-CON-XXXX"],
+    "source_ids": ["SRC-TXT-0001"],
+    "created": "2026-12-12",
+    "version": "v0.1"
+  },
+  "theme": {
+    "mode": "light",
+    "font": "Microsoft YaHei",
+    "palette": "default"
+  },
+  "slides": [
+    {
+      "slide_id": "SLD-001",
+      "title": "收入确认五步法",
+      "layout": "one-axis-six-col",
+      "elements": [
+        {
+          "type": "heading",
+          "text": "五步法主干",
+          "level": 2
+        },
+        {
+          "type": "bullet",
+          "text": "识别与客户订立的合同",
+          "level": 1,
+          "highlight": false
+        },
+        {
+          "type": "bullet",
+          "text": "识别合同中的履约义务",
+          "level": 1,
+          "highlight": false
+        },
+        {
+          "type": "callout",
+          "text": "易错点：合同需具备商业实质且对价很可能收回",
+          "tone": "warn"
+        }
+      ],
+      "speaker_notes": "先讲合同识别，再拆履约义务……",
+      "pause_after": 2
+    }
+  ]
+}

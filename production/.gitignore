@@ -1,0 +1,117 @@
+# 密钥与本地环境
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 编辑器与操作系统临时文件
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# 生成型索引 / 报告（可由脚本重建）
+manifests/rag-index.json
+manifests/raq-report.json
+manifests/rag-eval.json
+
+# 板书 JSON 产物（可由 board_gen.py 重建）
+boards/**
+
+# TTS 口播脚本 / Manim 场景骨架与渲染输出（可由 tts_script.py / manim_render.py 重建）
+tts/
+manim/
+
+# 最终成片（可由 compose_video.py 重建）
+exports/
+
+# 视觉检查报告（可由 visual_check.py 重建）
+manifests/visual-report.json
+
+# 二进制解析文本缓存（派生层，可由 parse_raw.py 重建）
+parsed/
+
+# raw 大二进制不入版本库：溯源靠 manifests/source-manifest.json 的 raw_path + sha256
+# （已在库的历史物料保持跟踪，此处只挡新增；raw/assets 下的图示素材仍跟踪）
+raw/**/*.pdf
+raw/**/*.pptx
+raw/**/*.docx
+raw/**/*.doc
+raw/**/*.xlsx
+raw/**/*.xls
+
+# ppt-master / SVGO 渲染中间缓存（SVG 画板与视频帧，可由导出流程重建）
+media/
+
+# 归档层的大体积视频 / PDF 不入库（归档记录与其 Markdown 页面照常跟踪）
+_archive/**/*.mp4
+_archive/**/*.pdf
+
+# cangjie-skill 蒸馏试验的临时工作区（scratch，不入库）
+.cangjie-trial/
+
+# 打包工作区（venv-bc / PyInstaller work/dist，可由 scripts/build_bc.py 重建）
+_build/
+
+# ===== 发布边界（远端只放工程，不放原始物料）=====
+# raw 全量原始物料（教材/题库/讲义 PDF、导图 pptx、OCR 文本、题库 JSON）一律不入库；
+# 仅 raw/assets 下自绘图示与各目录 .gitkeep 例外。溯源交给 manifests + sha256。
+raw/**/*.json
+raw/**/*.txt
+raw/**/*.ppt
+raw/**/*.key
+raw/**/*.epub
+raw/**/*.mobi
+raw/**/*.zip
+# 归档层的题库 JSON 备份与二进制附件不入库（归档 Markdown 记录仍入库）
+_archive/**/*.json
+_archive/**/*.pptx
+_archive/**/*.docx
+_archive/**/*.zip
+# 第三方 PPT 模板集（20MB，来源非本项目，不入库；本地保留供手工排版）
+templates/**/*.pptx
+# 教材 OCR 全文与解析出的正文（原始数据衍生物，版权归出版方，不入库）
+_archive/**/*-OCR.txt
+_archive/parsed-textbooks/
+
+# ===== 生产数据只留本地：远端只放工程 + 样本 =====
+# cards/ wiki/ 默认全忽略，仅放行 *sample* 卡、样本来源页与目录占位；
+# 生产卡片与来源页是教材衍生资产，留在本机，不入库。
+cards/**
+!cards/**/
+!cards/**/.gitkeep
+!cards/**/*sample*.md
+wiki/**
+!wiki/**/
+!wiki/**/.gitkeep
+!wiki/**/*sample*.md
+!wiki/sources/SRC-TXT-9001.md
+# 生成的索引与操作日志属生产痕迹，clone 后由 lint 重建
+INDEX.md
+wiki/index.md
+wiki/log.md
+# 清单是机读产物：仓库只带 manifests/samples/ 的样本清单
+manifests/*.json
+# 归档层整体不入库（含归档的教材 OCR 与旧卡），仅留目录占位
+_archive/**
+!_archive/**/
+!_archive/**/.gitkeep
+
+# 板书与出片产物：仓库只带一份样本板（clone 后能跑 calibrate / 出片门禁）
+boards/**
+!boards/**/
+!boards/**/*sample*.json
+
+# 收件箱是待处理原始物料（生产层）：只留目录占位，OCR 出来的教材全文同样不入库
+inbox/**
+!inbox/**/
+!inbox/**/.gitkeep

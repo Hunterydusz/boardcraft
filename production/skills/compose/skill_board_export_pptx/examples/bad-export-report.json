@@ -1,0 +1,14 @@
+{
+  "schema": "boardcraft-pptx-export/v0",
+  "board": "",
+  "board_sha256": "not-a-hash",
+  "pptx": "out.pdf",
+  "pptx_sha256": "",
+  "pptx_bytes": -1,
+  "canvas": {
+    "width": 1920,
+    "height": 1080
+  },
+  "slides": "seven",
+  "generated": "2026/12/14"
+}

@@ -1,0 +1,29 @@
+{
+  "skill_id": "skill_board_export_pptx",
+  "version": "0.1.0",
+  "cases": [
+    {
+      "id": "E-PP-001",
+      "kind": "valid",
+      "check": "schema",
+      "target": "examples/good-export-report.json",
+      "expect": "pass",
+      "note": "登记字段齐全：schema=v1、画布 1280×720、页数与日期合法"
+    },
+    {
+      "id": "E-PP-002",
+      "kind": "invalid",
+      "check": "schema",
+      "target": "examples/bad-export-report.json",
+      "expect": "fail",
+      "note": "schema 版本错、board 为空、pptx 非 .pptx、画布 1920×1080、slides 为字符串、缺 warnings"
+    },
+    {
+      "id": "E-PP-003",
+      "kind": "valid",
+      "check": "manual",
+      "expect": "manual",
+      "note": "PPTX 版式是否忠实于板书 JSON 只能人工打开对照，确定性规则判不了"
+    }
+  ]
+}

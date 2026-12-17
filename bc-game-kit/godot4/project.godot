@@ -1,0 +1,24 @@
+; BoardCraft bc-game-kit · 课堂视频播放验证工程
+; 用途：验证「课件视频 → SubViewport → ViewportTexture → 黑板 Mesh」这条链路，
+;       同时验证 GLB 角色的骨骼动画与口型形态键在引擎内可用。
+; 引擎：Godot 4.8 stable（GL Compatibility 渲染器，兼容性最好，不依赖 Vulkan 驱动细节）
+
+config_version=5
+
+[application]
+
+config/name="BoardCraft 课堂视频验证"
+config/description="验证 Ogg Theora 板书视频在 Godot 4 中的播放与贴图链路"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/default_filters/use_nearest_mipmap_filter=false

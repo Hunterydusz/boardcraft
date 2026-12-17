@@ -1,0 +1,92 @@
+{
+  "schema": "boardcraft.lip/0",
+  "source": {
+    "rhubarb": true,
+    "recognizer": "phonetic",
+    "audio": "narration_5s.wav",
+    "duration": 5.0,
+    "stats": {
+      "input_cues": 27,
+      "merged": 12,
+      "dropped_unknown": 0,
+      "output_cues": 15
+    }
+  },
+  "cues": [
+    {
+      "time": 0.0,
+      "shape": "X",
+      "weight": 0.0
+    },
+    {
+      "time": 0.06,
+      "shape": "B",
+      "weight": 1.0
+    },
+    {
+      "time": 0.61,
+      "shape": "E",
+      "weight": 1.0
+    },
+    {
+      "time": 0.75,
+      "shape": "B",
+      "weight": 1.0
+    },
+    {
+      "time": 1.1,
+      "shape": "C",
+      "weight": 1.0
+    },
+    {
+      "time": 1.24,
+      "shape": "B",
+      "weight": 1.0
+    },
+    {
+      "time": 1.52,
+      "shape": "C",
+      "weight": 1.0
+    },
+    {
+      "time": 1.87,
+      "shape": "B",
+      "weight": 1.0
+    },
+    {
+      "time": 2.15,
+      "shape": "D",
+      "weight": 1.0
+    },
+    {
+      "time": 2.29,
+      "shape": "C",
+      "weight": 1.0
+    },
+    {
+      "time": 2.71,
+      "shape": "A",
+      "weight": 1.0
+    },
+    {
+      "time": 2.79,
+      "shape": "C",
+      "weight": 1.0
+    },
+    {
+      "time": 2.88,
+      "shape": "F",
+      "weight": 1.0
+    },
+    {
+      "time": 3.23,
+      "shape": "C",
+      "weight": 1.0
+    },
+    {
+      "time": 3.51,
+      "shape": "X",
+      "weight": 0.0
+    }
+  ]
+}

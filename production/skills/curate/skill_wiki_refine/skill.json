@@ -1,0 +1,41 @@
+{
+  "skill_id": "skill_wiki_refine",
+  "name": "Wiki 知识梳理",
+  "category": "curate",
+  "version": "0.2.0",
+  "status": "active",
+  "owner": "项目负责人（教师）",
+  "stage": "③ 索引与校验（知识层自完善）",
+  "purpose": "在 Lint 结果与卡片内容基础上，产出 Wiki 层改进提案：来源冲突入 contradictions、证据缺口入 gaps、实体参数补登或合并别名；提案只提交给人，不自动落盘。",
+  "entrypoint": {
+    "module": "scripts/wiki_index_sync.py",
+    "cli": "boardcraft index --lint",
+    "function": "IndexSync.run"
+  },
+  "inputs": [
+    { "name": "lint_report", "required": true, "desc": "wiki_index_sync 的 Lint 结果（ERROR/WARN 明细）" },
+    { "name": "cards", "required": true, "desc": "待梳理的卡片与实体条目" },
+    { "name": "entity_manifest", "required": false, "desc": "已登记参数实体，用于判断参数是否缺登" }
+  ],
+  "outputs": [
+    { "name": "refine_proposal", "path": "wiki/**/*.md（提案，不直接写入）", "schema": "schema.json", "desc": "一条结构化的改进提案：动作、目标页、依据、置信度" }
+  ],
+  "forbidden": [
+    "把 open 状态的 gap 当成事实写进 wiki 或卡片",
+    "把不同来源的冲突结论强行合并成一条",
+    "自动把提案写盘或把卡片转 stable",
+    "修改 raw/ 原文或删除既有溯源页"
+  ],
+  "eval": {
+    "cases": "eval_cases.json",
+    "metrics": [
+      { "id": "format_compliance", "desc": "提案结构合法、auto_apply 恒为 false", "source": "scripts/skill_check.py --run-eval" },
+      { "id": "evidence_bound", "desc": "每条提案至少带 1 条可回溯证据", "source": "schema.json 的 evidence 约束" },
+      { "id": "no_auto_write", "desc": "提案不得直接落盘，落盘必须经人", "source": "人工复核 + AGENTS.md §5.3" }
+    ],
+    "gate": "python scripts/skill_check.py --run-eval 退出码 0；提案经人工确认后才执行写回"
+  },
+  "deps": ["wiki_index_sync", "common"],
+  "created": "2026-12-13",
+  "updated": "2026-12-13"
+}

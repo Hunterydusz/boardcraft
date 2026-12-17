@@ -1,0 +1,52 @@
+{
+  "skill_id": "skill_board_export_pptx",
+  "name": "板书导出原生 PPTX",
+  "category": "compose",
+  "version": "0.1.0",
+  "status": "active",
+  "owner": "项目负责人（教师）",
+  "stage": "⑤ 出片（板书 → 可编辑 PPTX）",
+  "purpose": "把通过 Lint 的板书 JSON 转成 ppt-master 可接收的 1280×720 SVG 画板，调用 ppt-master 导出可编辑原生形状的 PPTX，并写一份可溯源的导出登记，供教师二次改稿。",
+  "entrypoint": {
+    "module": "scripts/board_pptx.py",
+    "cli": "boardcraft pptx",
+    "function": "export_board_pptx"
+  },
+  "inputs": [
+    { "name": "board_path", "required": true, "desc": "boards/ 下的板书 JSON 路径，必须能过 board_gen.lint_board（0 ERROR）" },
+    { "name": "out_dir", "required": false, "desc": "输出目录，默认 exports/" },
+    { "name": "check_only", "required": false, "desc": "只做 Lint 与 SVG 生成，不调用 ppt-master，用于快速体检" }
+  ],
+  "outputs": [
+    {
+      "name": "pptx",
+      "path": "exports/<板书标题>.pptx",
+      "desc": "ppt-master 导出的原生可编辑 PPTX（1280×720，逐页对应板书画板）"
+    },
+    {
+      "name": "export_report",
+      "path": "exports/<板书标题>.pptx.json",
+      "schema": "schema.json",
+      "desc": "导出登记：来源板书路径、页数、画布、Lint 告警与导出日期"
+    }
+  ],
+  "forbidden": [
+    "跳过 board_gen.lint_board 直接出片：Lint 有 ERROR 的板书不得进渲染 / 导出",
+    "手改 ppt-master 的 spec_lock、SVG 画布或质量门禁来绕过导出检查",
+    "把不存在的来源写进导出登记，或把 WARN 清零冒充无告警",
+    "改写 boards/ 下的板书 JSON 来迁就导出（改动只能回流到卡片 / 板书生成）"
+  ],
+  "eval": {
+    "cases": "eval_cases.json",
+    "metrics": [
+      { "id": "report_contract", "desc": "导出登记字段齐全，画布常量与 board_pptx 一致", "source": "scripts/skill_check.py --run-eval" },
+      { "id": "lint_gate", "desc": "板书 Lint 0 ERROR 才允许导出", "source": "board_gen.lint_board" },
+      { "id": "svg_contract", "desc": "SVG 用 1280×720 画布、根节点单一 font-family、带 data-pptx-page-role", "source": "ppt-master svg_quality_checker.py --stage final" },
+      { "id": "visual_fidelity", "desc": "导出的版式与板书 JSON 意图是否一致", "source": "人工打开 PPTX 对照板书（P1 走截图比对）" }
+    ],
+    "gate": "python scripts/skill_check.py --run-eval 退出码 0；导出前 board_pptx 内部 Lint 0 ERROR；ppt-master 质量终检通过"
+  },
+  "deps": ["board_pptx", "board_gen", "common"],
+  "created": "2026-12-14",
+  "updated": "2026-12-14"
+}

@@ -1,0 +1,11 @@
+{
+  "card_id": "Q-1",
+  "type": "single_choice",
+  "title": "反例",
+  "source_id": "bank",
+  "tags": ["税法"],
+  "status": "pending",
+  "stem": "题干缺失关键限定条件",
+  "options": ["A. 唯一选项"],
+  "analysis": ""
+}
