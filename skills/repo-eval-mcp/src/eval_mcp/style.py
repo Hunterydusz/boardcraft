@@ -65,7 +65,10 @@ def score(text: str, rules: Dict[str, Any]) -> Dict[str, Any]:
         return {"score": 1.0, "scored": False, "denominator": 0,
                 "hit_terms": [], "miss_terms": [], "forbidden_hits": [], "unit_ok": True}
 
-    num = len(hit) + (len(must_not) - len(forbidden_hit)) + (1 if unit_ok else 0)
+    # 分子必须与分母逐项对齐：只有分母里真的含「单位合规」这一项时，分子才能为它加分。
+    # 早先这里无条件 +1，导致没有 units 规则时分子比分母多 1（2 术语 + 1 禁用 = 3 项，
+    # 却算出 4/3 = 1.3333），分数破 1 会让看板色阶与阈值判断全部失真。
+    num = len(hit) + (len(must_not) - len(forbidden_hit)) + (1 if (units and unit_ok) else 0)
     return {
         "score": round(num / denom, 4),
         "scored": True,

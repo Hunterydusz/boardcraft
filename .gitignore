@@ -24,3 +24,6 @@ __pycache__/
 # 口型样片的中间帧序列（14 MB 量级，可由 make_lip_sample.ps1 重建）
 bc-game-kit/preview/lipframes/
 bc-game-kit/godot4/_lipsample.log*
+
+# KML 评测产物（T805：报告与看板页，可由 scripts/kml_eval.py 重建）
+_build/

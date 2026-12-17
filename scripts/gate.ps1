@@ -1,9 +1,10 @@
-# gate.ps1 — BoardCraft.Agent 编排层统一门禁入口（AG1–AG5）
+# gate.ps1 — BoardCraft.Agent 编排层统一门禁入口（AG1–AG6）
 # AG1 agents 命名/台账一致性（T007）
 # AG2 资产分层与重叠（BC-DEC-ORC-005）
 # AG3 公开边界（BC-DEC-ORC-008 / .publicignore）
 # AG4 agents 门禁自测
-# AG5 各已交付技能包 gate（T208 lint / T801 kp / T803 eval）
+# AG5 各已交付技能包 gate（T208 lint / T801 kp / T803 eval / T804 calc）
+# AG6 KML 考点级评测（T805：G3 覆盖 + G4 回归 + 判定自测）
 # 用法：pwsh -File scripts\gate.ps1 [-SkipSkillGates]
 param([switch]$SkipSkillGates)
 
@@ -47,6 +48,20 @@ if (-not $SkipSkillGates) {
         if ($LASTEXITCODE -ne 0) { $failed += $pkg.Name }
     }
 }
+
+Write-Host ''
+Write-Host '=== [AG6] KML 考点级评测（G3 覆盖 / G4 回归） ===' -ForegroundColor Cyan
+# 先自测判定逻辑：判定函数自己错了，后面的 PASS 都是假的
+& python (Join-Path $PSScriptRoot 'test_kml_eval.py')
+if ($LASTEXITCODE -ne 0) { $failed += 'test-kml-eval' }
+
+# G3：--require-built 而不是字面口径，因为当前 frozen=0，字面口径是空集恒真（假绿）
+& python (Join-Path $PSScriptRoot 'kml_eval.py') coverage --require-built
+if ($LASTEXITCODE -ne 0) { $failed += 'KML-G3' }
+
+# G4：首次跑没有基线会自动建立；之后每次都必须无退化
+& python (Join-Path $PSScriptRoot 'kml_eval.py') regress
+if ($LASTEXITCODE -ne 0) { $failed += 'KML-G4' }
 
 Write-Host ''
 if ($failed.Count -gt 0) {

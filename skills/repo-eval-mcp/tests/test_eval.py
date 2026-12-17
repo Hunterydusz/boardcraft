@@ -247,6 +247,31 @@ class TestStyle(Base):
         self.assertTrue(style.score("递延所得税资产", rules)["unit_ok"])       # 无数字 → 不算违规
         self.assertFalse(style.score("递延所得税资产 100", rules)["unit_ok"])  # 有数字无单位 → 违规
 
+    def test_no_units_rule_does_not_inflate_score(self):
+        """没有 units 规则时不得给「单位合规」白送一分（曾算出 1.3333）。"""
+        rules = {"must_terms": ["折旧", "应计提折旧额"], "must_not": ["当月增加的固定资产当月计提折旧"]}
+        out = style.score("应计提折旧额 与 折旧 的算法", rules)
+        self.assertTrue(out["scored"])
+        self.assertEqual(out["denominator"], 3)   # 2 术语 + 1 禁用，不含单位项
+        self.assertEqual(out["score"], 1.0)
+
+    def test_score_never_exceeds_one(self):
+        """任何规则组合下分数都必须落在 [0, 1]，否则阈值与色阶都会失真。"""
+        texts = ["", "折旧", "折旧 100元", "递延所得税资产 100", "说了禁用话术 折旧 100万元"]
+        rule_sets = [
+            {},
+            {"must_terms": ["折旧"]},
+            {"must_terms": ["折旧", "应计提折旧额"], "must_not": ["禁用话术"]},
+            {"must_terms": ["折旧"], "units": ["元"]},
+            {"must_not": ["禁用话术"], "units": ["元"]},
+            {"must_terms": ["折旧", "应计提折旧额"], "must_not": ["禁用话术"], "units": ["元"]},
+        ]
+        for t in texts:
+            for rules in rule_sets:
+                s = style.score(t, rules)["score"]
+                self.assertGreaterEqual(s, 0.0, f"{t!r} {rules} → {s}")
+                self.assertLessEqual(s, 1.0, f"{t!r} {rules} → {s}")
+
 
 if __name__ == "__main__":
     unittest.main()
